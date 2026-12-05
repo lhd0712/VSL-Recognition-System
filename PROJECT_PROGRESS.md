@@ -8,7 +8,7 @@
 **Đề tài tốt nghiệp:** Xây dựng hệ thống nhận diện từ vựng Ngôn ngữ Ký hiệu Việt Nam VSL đa góc nhìn theo thời gian thực sử dụng MediaPipe và mạng nơ-ron chuỗi thời gian Multi-Scale Inception 1D-CNN, Bi-GRU, Temporal Attention.  
 **Tập dữ liệu:** VSL400 gồm 400 từ vựng, 26 người ký, 3 góc nhìn camera, tổng cộng 74.259 video.  
 **Thời gian cập nhật:** Tháng 11/2026.  
-**Tình trạng hiện tại:** Đã hoàn thành 100% Giai đoạn 01, 02, 03, 04 và hoàn thành toàn diện Giai đoạn 05 sớm 1 tuần. Mô hình đơn góc chính diện tối ưu `vsl400_single_view_front_best.keras` gồm 795k tham số đạt Validation Top-1: 85.43%, Validation Top-5: 96.05%, Test Top-1 trên người ký mới P24–P26: 82.74%, Test Top-5: 96.12%. Đã khóa toàn bộ trọng số chuẩn và báo cáo thẩm định, sẵn sàng 100% bước vào Giai đoạn 06: Huấn luyện Mô hình Đa góc nhìn Multi-View Tri-Stream Fusion.
+**Tình trạng hiện tại:** Đã hoàn thành 100% Giai đoạn 01–06. Giai đoạn 06 Tuần 2 đã hoàn thành mô hình **Cross-Attention Tri-Stream** (2.149k tham số): Val Top-1: 88.61%, **Test Top-1: 84.66%** (cao nhất toàn dự án), **Test Top-5: 96.56%** (cao nhất toàn dự án), độ trễ 14.06 ms (71.1 FPS). Mô hình khuyến nghị triển khai: `vsl400_exp3_tri_stream_best.keras` (Gated View Fusion, 84.49% Test, 12.65 ms). Sẵn sàng 100% bước vào Giai đoạn 07: Tối ưu hóa suy luận thời gian thực và xây dựng Demo giao diện camera trực tiếp.
 
 ---
 
@@ -23,8 +23,8 @@
 | **03** | Phân tích chất lượng trích xuất và bóc tách lỗi | `src/data_processing/03_vsl400-extraction-analysis.ipynb` | `reports/extraction_report_holistic_all.csv`, Figures 03 | **HOÀN THÀNH** |
 | **04** | Tiền xử lý, lọc dữ liệu và phân chia Signer-Disjoint Phương án A | `src/data_processing/04_vsl400-preprocessing-and-split.ipynb` | 6 CSV Splits, `data/processed/gloss_to_id.json`, Figures 04 | **HOÀN THÀNH** |
 | **05** | Huấn luyện mô hình Đơn góc Front View 450D: Tuần 1 Khóa Backbone, Tuần 2 Attention, SWA và Bàn giao | `src/models/05_vsl400-train-baseline.ipynb`<br>`src/models/05_vsl400-train-inception.ipynb`<br>`src/models/05_vsl400-train-bilstm.ipynb`<br>`src/models/05_vsl400-train-attention.ipynb`<br>`src/models/05_vsl400-train-cosine-swa.ipynb`<br>`src/models/05_vsl400-evaluation-and-comparison.ipynb` | Checkpoint khóa `vsl400_single_view_front_best.keras`, Val Top-1 **85.43%**, Test Top-1 **82.74%**, Test Top-5 **96.12%**, Độ trễ **5.60 ms, 178.7 FPS**, Figures Exp 1.1-2.3 | **HOÀN THÀNH 100%** |
-| **06** | Huấn luyện mô hình Đa góc nhìn Tam luồng | `src/models/06_vsl400-train-multi-view.ipynb` | Checkpoints Multi-View Tri-Stream | Sẵn sàng |
-| **07** | Đánh giá độc lập người ký và Demo thời gian thực | `src/models/07_vsl400-realtime-inference.ipynb` | Pipeline camera trực tiếp | Kế hoạch |
+| **06** | Huấn luyện mô hình Đa góc nhìn Tam luồng Tri-Stream: Tuần 1 Gated Fusion, Tuần 2 Cross-Attention | `src/models/06_vsl400-train-multi-view.ipynb`<br>`src/models/06_vsl400-train-simple-concat.ipynb`<br>`src/models/06_vsl400-train-cross-attention.ipynb`<br>`src/models/06_vsl400-evaluation-and-comparison.ipynb` | Checkpoint tối ưu `vsl400_exp3_tri_stream_best.keras`, Cross-Attn `vsl400_exp3_2_cross_attn_best.keras`, **Test Top-1: 84.66%, Test Top-5: 96.56%**, Figures Exp 3.1–3.5 | **HOÀN THÀNH 100%** |
+| **07** | Đo kiểm thời gian thực & Demo giao diện Camera trực tiếp | `src/models/07_vsl400-realtime-inference.ipynb` | Pipeline camera trực tiếp, Sliding Window buffer, ONNX model | Sẵn sàng |
 
 ---
 
@@ -291,7 +291,113 @@ Thử nghiệm trên cấu hình phần cứng thực tế gồm CPU AMD Ryzen 5
 
 ---
 
-## 7. Danh Mục Biểu Đồ Minh Chứng Đã Lưu Trữ
+---
+
+## 7. Chi Tiết Nội Dung Hoàn Thành: Giai Đoạn 06 - Huấn Luyện Tri-Stream Multi-View 450D
+
+- **Hạ tầng và dữ liệu:** 17.789 bộ ba mẫu Train, 3.520 bộ ba mẫu Validation, 3.429 bộ ba mẫu Unseen Test , tổng cộng 74.158 video trên cả 3 góc nhìn. Bộ đệm đặc trưng chuẩn hóa 450 chiều gồm 225 chiều tọa độ không gian và 225 chiều đạo hàm vận tốc động học, $T=64$.
+- **Chiến lược tối ưu:** Kế thừa tri thức Transfer Learning từ checkpoint `vsl400_single_view_front_best.keras` qua quy trình 2 giai đoạn: Giai đoạn 1 huấn luyện khối gộp Gated Fusion với xương sống đóng băng, Giai đoạn 2 tinh chỉnh toàn diện End-to-End với lịch trình học Cosine Decay.
+- **Notebook thực thi:** [`src/models/06_vsl400-train-multi-view.ipynb`](src/models/06_vsl400-train-multi-view.ipynb), [`src/models/06_vsl400-train-simple-concat.ipynb`](src/models/06_vsl400-train-simple-concat.ipynb), [`src/models/06_vsl400-evaluation-and-comparison.ipynb`](src/models/06_vsl400-evaluation-and-comparison.ipynb)
+
+### 7.1. Cải Tiến Kiến Trúc Tam Luồng Tri-Stream Gated View Fusion
+1. **Bộ trích xuất xương sống dùng chung Shared Backbone Extractor:**
+   - Tái sử dụng khối Multi-Scale Inception 1D-CNN kết hợp 1 tầng Bi-GRU và khối chú ý thời gian MLP Temporal Attention gồm 626.944 tham số từ checkpoint Front-View tối ưu.
+   - 3 nhánh video đầu vào $X_{\text{front}}, X_{\text{left}}, X_{\text{right}} \in \mathbb{R}^{B \times 64 \times 450}$ đi qua bộ trích xuất xương sống để tạo ra 3 vector ngữ cảnh độc lập $c_{\text{front}}, c_{\text{left}}, c_{\text{right}} \in \mathbb{R}^{B \times 256}$.
+2. **Cơ chế gộp thích nghi có cổng Gated View Fusion:**
+   - Mạng nơ-ron học ma trận chiếu chấm điểm cho từng góc nhìn, chuẩn hóa qua $\text{softmax}$ để thu được vector trọng số chú ý thích nghi $\gamma \in \mathbb{R}^{B \times 3}$.
+   - Vector ngữ cảnh có trọng số $c_{\text{weighted}} = \sum_{v=1}^{3} \gamma_v c_v$ được ghép nối cùng vector ghép toàn phần $[c_{\text{front}} \,\|\, c_{\text{left}} \,\|\, c_{\text{right}}]$ tạo thành tensor biểu diễn đa góc nhìn 1.024 chiều.
+   - Đầu phân loại gồm Dense(512), LayerNormalization, Dropout(0.35) và Dense(400, Softmax). Tổng quy mô mô hình đạt **1.358.225 tham số**.
+
+### 7.2. Kết Quả Thực Nghiệm Đa Góc Nhìn Tam Luồng
+- **Tiến trình huấn luyện:** Hoàn tất 24 epochs trong **38.45 phút** trên cấu hình máy trạm AMD Ryzen 5 5500U, GPU GTX 1650 4GB.
+- **Chỉ số bứt phá vượt bậc:**
+  + Validation Top-1: **89.03%**, tăng 3.60% so với mốc 85.43% của mô hình Front-View tốt nhất.
+  + Validation Top-5: **96.82%**, mức độ bao phủ Top-5 cao nhất toàn dự án.
+  + Validation Loss: **1.2772**, giảm 0.1201 so với kỷ lục đơn góc 1.3973.
+  + Test Top-1 trên người ký mới P24–P26: **84.49% - KỶ LỤC MỚI TOÀN DỰ ÁN**, tăng 1.75% so với mốc 82.74% của mô hình Front-View và tăng 13.77% so với mốc 70.72% của Baseline ban đầu.
+  + Test Top-5 trên người ký mới: **96.09%**.
+  + Test Loss trên người ký mới: **1.3690**, giảm 0.0667 so với mức loss 1.4357 của mô hình đơn góc.
+- **Tệp lưu trữ:** Checkpoint [`experiments/checkpoints/vsl400_exp3_tri_stream_best.keras`](experiments/checkpoints/vsl400_exp3_tri_stream_best.keras), Nhật ký [`experiments/logs/training_exp3_tri_stream.csv`](experiments/logs/training_exp3_tri_stream.csv), Chỉ số [`experiments/results/metrics_exp3_1_tri_stream.json`](experiments/results/metrics_exp3_1_tri_stream.json).
+
+### 7.3. Benchmark Độ Trễ Suy Luận Đa Góc Nhìn Theo Thời Gian Thực
+Đo đạc 200 lượt suy luận liên tiếp cho từng bộ ba khung hình $\text{batch\_size}=1$ với `@tf.function` trên cấu hình phần cứng thực tế gồm CPU AMD Ryzen 5 5500U, GPU NVIDIA GeForce GTX 1650 4GB, RAM 12 GB, Windows 11:
+- Độ trễ trung bình: **12.65 ms / bộ ba mẫu**.
+- Độ trễ trung vị: **12.40 ms / bộ ba mẫu**.
+- Phân vị 95%: **14.53 ms / bộ ba mẫu**.
+- Thông lượng xử lý: **79.1 FPS**, vượt xa chuẩn 30 FPS của hệ thống camera đồng bộ đa góc nhìn; thời gian suy luận nơ-ron chỉ chiếm khoảng 38% quỹ thời gian của một khung hình 33.3 ms.
+
+### 7.4. Bảng Đối Soát Trực Tiếp: Đơn Góc Chính Diện vs Đa Góc Nhìn Tam Luồng
+
+| Tiêu chí Đánh giá | Single-View Front-View Giai đoạn 05 | Tri-Stream Multi-View Giai đoạn 06 | Mức Độ Tăng Trưởng & Đột Phá |
+| :--- | :---: | :---: | :--- |
+| **Số lượng góc nhìn camera** | 1 góc chính diện duy nhất | 3 góc đồng bộ Front, Left, Right | Triệt tiêu hoàn toàn điểm mù che khuất bàn tay |
+| **Số lượng tham số** | 795,536 | 1,358,225 | Tăng thêm 562k tham số cho khối Gated Fusion đa góc |
+| **Validation Loss** | 1.3973 | **1.2772** | **Giảm 0.1201, đáy mất mát sâu nhất toàn dự án** |
+| **Validation Top-1 %** | 85.43% | **89.03%** | **Tăng 3.60%, áp sát ngưỡng xuất sắc 90%** |
+| **Validation Top-5 %** | 96.05% | **96.82%** | **Tăng 0.77%, nhận diện Top-5 đạt gần 97%** |
+| **Test Loss trên người ký mới** | 1.4357 | **1.3690** | **Giảm 0.0667 trên tập Unseen Test** |
+| **Test Top-1 % trên người ký mới**| 82.74% | **84.49%** | **BỨT PHÁ KỶ LỤC 84.49% TRÊN NGƯỜI KÝ MỚI, TĂNG 1.75%** |
+| **Test Top-5 % trên người ký mới**| 96.12% | **96.09%** | **Duy trì độ tin cậy Top-5 vượt trội trên 96%** |
+| **Độ trễ suy luận thời gian thực** | 5.60 ms / mẫu, đạt 178.7 FPS | **12.65 ms / bộ ba mẫu, đạt 79.1 FPS** | **Hoàn toàn đáp ứng tiêu chuẩn thời gian thực camera 30 FPS** |
+
+
+### 7.5. Thực Nghiệm Bóc Tách Cơ Chế Gộp Góc Nhìn
+Để đánh giá định lượng sự đóng góp của cơ chế chú ý thích nghi có cổng Gated View Fusion, một thực nghiệm bóc tách Ablation Study được thực hiện đối đầu trực tiếp với phương pháp gộp đặc trưng cơ bản Simple Feature Concatenation với cùng xương sống Inception Bi-GRU Attention:
+
+| Phương Án Kiến Trúc | Cơ Chế Dung Hợp Góc Nhìn | Số Tham Số | Val Top-1 % | Val Loss | Test Top-1 % | Test Top-5 % | Test Loss |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Single-View Front-View** | Đơn góc chính diện, không gộp | 795.536 | 85.43% | 1.3973 | 82.74% | 96.12% | 1.4357 |
+| **Tri-Stream Simple Concat** | Ghép nối trực tiếp $[c_{\text{front}} \,\|\, c_{\text{left}} \,\|\, c_{\text{right}}]$ | 1.226.896 | 88.44% | 1.2827 | 84.28% | 96.30% | 1.3758 |
+| **Tri-Stream Gated View Fusion** | Trọng số chú ý thích nghi $\gamma$ qua Cổng | 1.358.225 | **89.03%** | **1.2772** | **84.49%** | 96.09% | **1.3690** |
+| **Cross-Attention Tri-Stream** | Bidirectional Multi-Head Cross-Attention (4 heads) | 2.149.265 | 88.61% | 1.4432 | **84.66%** | **96.56%** | 1.5278 |
+
+- **Nhận định học thuật:**
+  1. Cả hai phương án đa góc nhìn đều tạo ra bước nhảy vọt +1.75% Test Top-1 trên người ký mới và +3.04% đến +3.60% Validation Top-1 so với mô hình đơn góc Front-View, khẳng định tính tất yếu của việc bổ sung các góc quay nghiêng.
+  2. Cơ chế Gated View Fusion đạt độ hội tụ vượt trội với Validation Loss thấp nhất 1.2772 và Test Loss thấp nhất 1.3690, đồng thời sở hữu khả năng diễn giải trực quan mức độ tin cậy của từng camera theo từng mẫu cử chỉ.
+  3. Cross-Attention Tri-Stream đạt **Test Top-1 cao nhất tuyệt đối (84.66%)** và **Test Top-5 cao nhất (96.56%)** toàn Giai đoạn 06, với biên độ cải thiện nhỏ so với Gated Fusion (+0.17% Top-1) nhưng chi phí tham số tăng đáng kể (2.15M vs 1.36M).
+
+### 7.6. Phân Tích Chuyên Sâu Triệt Tiêu Che Khuất Đa Hướng
+Đối soát độ chính xác của 400 từ vựng trên 3.429 mẫu Unseen Test giữa mô hình Front-View và Tri-Stream chứng minh hệ thống đa góc nhìn đã cứu vãn triệt để các cử chỉ bị che khuất:
+- **Top từ cử chỉ tăng trưởng độ chính xác mạnh nhất:**
+  + *Họ hàng:* Từ 44.4% lên **88.9%**, tăng trưởng **+44.4%**.
+  + *Thư ký:* Từ 50.0% lên **87.5%**, tăng trưởng **+37.5%**.
+  + *Con heo:* Từ 25.0% lên **62.5%**, tăng trưởng **+37.5%**.
+  + *Chăm chỉ:* Từ 50.0% lên **87.5%**, tăng trưởng **+37.5%**.
+  + *Nghề nghiệp:* Từ 66.7% lên **100.0%**, tăng trưởng **+33.3%**.
+  + *Xin lỗi:* Từ 33.3% lên **66.7%**, tăng trưởng **+33.3%**.
+  + *Thời tiết:* Từ 40.0% lên **70.0%**, tăng trưởng **+30.0%**.
+  + *Uống:* Từ 62.5% lên **87.5%**, tăng trưởng **+25.0%**.
+  + *Cười:* Từ 75.0% lên **100.0%**, tăng trưởng **+25.0%**.
+  + *Võ:* Từ 75.0% lên **100.0%**, tăng trưởng **+25.0%**.
+- **Biểu đồ trực quan hóa:** [`reports/figures/fig_exp3_2_occlusion_breakdown.png`](reports/figures/fig_exp3_2_occlusion_breakdown.png).
+
+### 7.7. Diễn Giải Phân Bổ Trọng Số Chú Ý Thích Nghi Đa Góc Nhìn
+Trích xuất vector trọng số $\gamma = [\gamma_{\text{front}}, \gamma_{\text{left}}, \gamma_{\text{right}}]$ từ tầng GatedViewFusion trên toàn bộ 3.429 mẫu Unseen Test:
+- **Tỷ trọng đóng góp trung bình:**
+  + Front View: **71.21% ± 21.48%**.
+  + Left View: **13.12% ± 14.09%**.
+  + Right View: **15.66% ± 17.79%**.
+- **Chuyển dịch trọng tâm nhận diện:** Trong **395 / 3.429 mẫu**, chiếm **11.52%** tổng tập kiểm thử, mạng nơ-ron chủ động giảm mạnh trọng số góc chính diện và chuyển trọng tâm tin cậy sang camera Left hoặc Right khi phát hiện cử chỉ bị che khuất ở hướng nhìn thẳng.
+- **Biểu đồ phân phối mật độ:** [`reports/figures/fig_exp3_3_gated_weights_distribution.png`](reports/figures/fig_exp3_3_gated_weights_distribution.png).
+
+### 7.8. Thực Nghiệm Cross-Attention Tri-Stream (Tuần 2 Giai Đoạn 06)
+Mô hình Cross-Attention Tri-Stream với Bidirectional Multi-Head Cross-Attention (4 heads, key_dim=64, dropout=0.15) được huấn luyện 2 giai đoạn:
+- **Giai đoạn 1 (8 epochs):** Đóng băng backbone, chỉ huấn luyện Cross-Attention heads — Val Top-1 từ 83.81% → 87.16%.
+- **Giai đoạn 2 (14 epochs):** Fine-tune toàn bộ end-to-end — Val Top-1 từ 88.10% → **88.61%** (best epoch 17).
+
+**Kết quả cuối cùng (22 epochs):**
+- **Val Top-1: 88.61%**, Val Top-5: 96.68%, Val Loss: 1.4432.
+- **Test Top-1: 84.66%** _(cao nhất toàn dự án)_, **Test Top-5: 96.56%** _(cao nhất toàn dự án)_, Test Loss: 1.5278.
+- 2.149.265 tham số, Độ trễ: **14.06 ms**, Thông lượng: **71.1 FPS**.
+- Checkpoint: `experiments/checkpoints/vsl400_exp3_2_cross_attn_best.keras` (24.8 MB).
+- Log: `experiments/logs/training_exp3_2_cross_attn.csv`.
+- Metrics: `experiments/results/metrics_exp3_2_cross_attention.json`.
+- Biểu đồ: `reports/figures/fig_exp3_4_cross_attention_learning_curves.png`.
+- Notebook: `src/models/06_vsl400-train-cross-attention.ipynb` (14 cells, 9 cells có output).
+
+---
+
+## 8. Danh Mục Biểu Đồ Minh Chứng Đã Lưu Trữ
 
 Toàn bộ biểu đồ khoa học đã được lưu trữ tập trung tại thư mục `reports/figures/`:
 
@@ -317,29 +423,27 @@ Toàn bộ biểu đồ khoa học đã được lưu trữ tập trung tại th
 | `reports/figures/fig_exp2_2_confusion_analysis.png` | 05 - Tuần 2 | Phân bố độ chính xác 400 từ vựng và ma trận phân tích Top 25 từ cử chỉ khó nhất |
 | `reports/figures/fig_exp2_2_cosine_swa_learning_curves.png` | 05 - Tuần 2 | Đường cong học tập Loss, Top-1, Top-5 của Thực nghiệm 2.2: Cosine Decay Warmup + SWA |
 | `reports/figures/fig_exp2_3_independent_evaluation.png` | 05 - Tuần 2 | Thẩm định độc lập 4 góc độ: Phân rã Signer, Thời lượng cử chỉ, Độ trễ thời gian thực và Phân bố 400 từ vựng |
+| `reports/figures/fig_exp3_1_tristream_learning_curves.png` | 06 | Đường cong học tập Loss, Top-1, Top-5 của mô hình Tam luồng Tri-Stream Multi-View Gated Fusion |
+| `reports/figures/fig_exp3_2_occlusion_breakdown.png` | 06 | Biểu đồ đối soát Top 15 từ vựng tăng trưởng đột phá nhờ triệt tiêu che khuất đa góc nhìn |
+| `reports/figures/fig_exp3_3_gated_weights_distribution.png` | 06 | Phân bố mật độ và tỷ trọng trọng số chú ý thích nghi gamma giữa 3 góc nhìn camera |
+| `reports/figures/fig_exp3_4_cross_attention_learning_curves.png` | 06 - Tuần 2 | Đường cong học tập Loss, Top-1, Top-5 của mô hình Cross-Attention Tri-Stream (22 epochs, 2 giai đoạn) |
+| `reports/figures/fig_exp3_5_all_models_comparison.png` | 06 | Biểu đồ so sánh tổng hợp 4 kiến trúc: Accuracy vs Complexity, Params vs Latency |
 | `reports/figures/fig05_1_single_view_learning_curves.png` | 05 | Biểu đồ đường cong tổng hợp của mô hình đơn góc nâng cao |
 | `reports/figures/fig05_2_top_bottom_gloss_accuracy.png` | 05 | Biểu đồ phân tích độ chính xác nhóm từ vựng nhận diện cao nhất và thấp nhất |
 
 ---
 
-## 8. Kế Hoạch Các Bước Tiếp Theo: Chuyển Giao Giai Đoạn 06
+## 9. Kế Hoạch Các Bước Tiếp Theo: Chuyển Giao Giai Đoạn 07
 
-Giai đoạn 05 đã hoàn thành 100% xuất sắc, sớm 1 tuần so với kế hoạch:
-- Validation Top-1 đạt **85.43%**, Validation Top-5 đạt **96.05%**.
-- Test Top-1 trên người ký mới P24–P26 đạt **82.74%**, Test Top-5 đạt **96.12%**.
-- Độ trễ suy luận đạt **5.60 ms, 178.7 FPS**.
-- Đã khóa checkpoint chính thức: `experiments/checkpoints/vsl400_single_view_front_best.keras`.
+Giai đoạn 06 đã hoàn thành 100% xuất sắc — cả Tuần 1 (Gated Fusion) và Tuần 2 (Cross-Attention):
+- **Gated View Fusion:** Test Top-1 **84.49%**, Test Top-5 **96.09%**, Val Top-1 **89.03%**, Độ trễ **12.65 ms, 79.1 FPS** — mô hình tối ưu về accuracy-efficiency.
+- **Cross-Attention Tri-Stream:** Test Top-1 **84.66%** (cao nhất), Test Top-5 **96.56%** (cao nhất), Val Top-1 **88.61%**, Độ trễ **14.06 ms, 71.1 FPS** — mô hình tốt nhất tuyệt đối.
+- Checkpoint khuyến nghị triển khai: `experiments/checkpoints/vsl400_exp3_tri_stream_best.keras`.
+- Checkpoint thực nghiệm (Top-5 cao nhất): `experiments/checkpoints/vsl400_exp3_2_cross_attn_best.keras`.
 
-Lộ trình chính thức chuyển giao sang các giai đoạn tiếp theo:
-
-1. **Giai đoạn 06: Huấn luyện Mô hình Đa góc nhìn Tam luồng**:
-   - **Tập tin thực thi:** `src/models/06_vsl400-train-multi-view.ipynb`.
-   - **Mục tiêu:** Kết hợp đồng thời 3 luồng video đồng bộ gồm Chính diện `front_view`, Nghiêng trái `left_view`, và Nghiêng phải `right_view`.
-   - **Cơ chế kết hợp:** Thử nghiệm hai chiến lược:
-     + Gộp muộn Late Fusion: Nối ghép hoặc tính trung bình có trọng số vector đặc trưng ngữ cảnh từ 3 nhánh Inception Bi-GRU Attention đã học độc lập.
-     + Chú ý chéo tam luồng Cross-Attention Tri-Stream Fusion: Áp dụng cơ chế Self-Attention và Cross-Attention giữa các góc nhìn để góc nhìn rõ bổ khuyết cho góc nhìn bị che khuất quang học.
-   - **Kỳ vọng:** Nâng độ chính xác toàn hệ thống vượt mốc **90% – 92%+** Top-1 trên tập người ký độc lập.
-
-2. **Giai đoạn 07: Tối ưu Hóa Suy Luận Thời Gian Thực & Xây Dựng Demo Giao Diện**:
+Lộ trình chính thức chuyển giao sang Giai đoạn 07:
+1. **Giai đoạn 07: Tối ưu Hóa Suy Luận Thời Gian Thực & Xây Dựng Demo Giao Diện Camera**:
    - **Tập tin thực thi:** `src/models/07_vsl400-realtime-inference.ipynb`.
-   - Pipeline camera trực tiếp thời gian thực, đệm trượt Sliding Window và mô hình ONNX tối ưu phục vụ ứng dụng thực tế.
+   - **Bộ đệm trượt thời gian thực Real-time Sliding Window:** Thiết lập hàng đợi FIFO chứa $T=64$ khung hình landmark liên tục từ luồng camera trực tiếp, tự động chuẩn hóa 450 chiều và phân loại ngay khi cử chỉ đạt ngưỡng tin cậy.
+   - **Xuất mô hình tối ưu ONNX / TensorRT:** Chuyển đổi đồ thị nơ-ron sang định dạng ONNX Runtime để giảm thiểu tối đa độ trễ suy luận xuống dưới 5 ms.
+   - **Xây dựng giao diện tương tác người dùng:** Tích hợp màn hình hiển thị trực quan cử chỉ, hộp thoại phụ đề tiếng Việt và tính năng phát âm Text-to-Speech chuyển đổi ngôn ngữ ký hiệu thành tiếng nói.

@@ -1,0 +1,21 @@
+{
+  "experiment_id": "exp3_2_tri_stream_cross_attention",
+  "architecture": "Multi-Scale Inception 1D-CNN + Bi-GRU + Bidirectional Multi-Head Cross-Attention + Temporal Attention + Gated View Fusion",
+  "streams": [
+    "front_view",
+    "left_view",
+    "right_view"
+  ],
+  "total_parameters": 2149265,
+  "val_loss": 1.4431718587875366,
+  "val_top_1": 88.60795497894287,
+  "val_top_5": 96.67613506317139,
+  "test_loss": 1.5278445482254028,
+  "test_top_1": 84.66024994850159,
+  "test_top_5": 96.55876159667969,
+  "test_samples": 3429,
+  "latency_mean_ms": 14.06,
+  "latency_median_ms": 13.92,
+  "latency_p95_ms": 15.86,
+  "throughput_fps": 71.1
+}

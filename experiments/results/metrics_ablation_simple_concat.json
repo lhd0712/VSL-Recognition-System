@@ -1,0 +1,17 @@
+{
+  "experiment_id": "ablation_simple_concat",
+  "architecture": "Multi-Scale Inception 1D-CNN + 1-Layer Bi-GRU + MLP Temporal Attention + Simple Feature Concatenation",
+  "streams": [
+    "front_view",
+    "left_view",
+    "right_view"
+  ],
+  "total_parameters": 1226896,
+  "val_loss": 1.2827064990997314,
+  "val_top_1": 88.43749761581421,
+  "val_top_5": 96.875,
+  "test_loss": 1.3757808208465576,
+  "test_top_1": 84.28112864494324,
+  "test_top_5": 96.29629850387573,
+  "test_samples": 3429
+}

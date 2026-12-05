@@ -1,0 +1,174 @@
+{
+  "test_samples": 3429,
+  "acc_front_overall": 82.73549139690873,
+  "acc_tri_overall": 84.48527267424906,
+  "gain_overall": 1.7497812773403325,
+  "mean_gamma": {
+    "front": 71.21134185791016,
+    "left": 13.123865127563477,
+    "right": 15.664775848388672
+  },
+  "pct_side_dominant": 11.519393409157189,
+  "top_20_gains": [
+    {
+      "gloss_id": 139,
+      "gloss": "Họ hàng",
+      "samples": 9,
+      "acc_front": 44.44444444444444,
+      "acc_tri": 88.88888888888889,
+      "gain": 44.44444444444444
+    },
+    {
+      "gloss_id": 311,
+      "gloss": "Thư ký",
+      "samples": 8,
+      "acc_front": 50.0,
+      "acc_tri": 87.5,
+      "gain": 37.5
+    },
+    {
+      "gloss_id": 61,
+      "gloss": "Con heo",
+      "samples": 8,
+      "acc_front": 25.0,
+      "acc_tri": 62.5,
+      "gain": 37.5
+    },
+    {
+      "gloss_id": 44,
+      "gloss": "Chăm chỉ",
+      "samples": 8,
+      "acc_front": 50.0,
+      "acc_tri": 87.5,
+      "gain": 37.5
+    },
+    {
+      "gloss_id": 209,
+      "gloss": "Nghề nghiệp",
+      "samples": 9,
+      "acc_front": 66.66666666666666,
+      "acc_tri": 100.0,
+      "gain": 33.33333333333334
+    },
+    {
+      "gloss_id": 364,
+      "gloss": "Xin lỗi",
+      "samples": 9,
+      "acc_front": 33.33333333333333,
+      "acc_tri": 66.66666666666666,
+      "gain": 33.33333333333333
+    },
+    {
+      "gloss_id": 317,
+      "gloss": "Thời tiết",
+      "samples": 10,
+      "acc_front": 40.0,
+      "acc_tri": 70.0,
+      "gain": 30.0
+    },
+    {
+      "gloss_id": 348,
+      "gloss": "Uống",
+      "samples": 8,
+      "acc_front": 62.5,
+      "acc_tri": 87.5,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 84,
+      "gloss": "Cười",
+      "samples": 8,
+      "acc_front": 75.0,
+      "acc_tri": 100.0,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 354,
+      "gloss": "Võ",
+      "samples": 8,
+      "acc_front": 75.0,
+      "acc_tri": 100.0,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 88,
+      "gloss": "Cầu lông",
+      "samples": 8,
+      "acc_front": 62.5,
+      "acc_tri": 87.5,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 319,
+      "gloss": "Thứ bảy",
+      "samples": 8,
+      "acc_front": 37.5,
+      "acc_tri": 62.5,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 302,
+      "gloss": "Tháng năm",
+      "samples": 8,
+      "acc_front": 75.0,
+      "acc_tri": 100.0,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 36,
+      "gloss": "Cao (đồ vật)",
+      "samples": 8,
+      "acc_front": 75.0,
+      "acc_tri": 100.0,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 119,
+      "gloss": "Giặt đồ",
+      "samples": 8,
+      "acc_front": 62.5,
+      "acc_tri": 87.5,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 288,
+      "gloss": "Tham ăn",
+      "samples": 8,
+      "acc_front": 75.0,
+      "acc_tri": 100.0,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 120,
+      "gloss": "Giỏi",
+      "samples": 8,
+      "acc_front": 62.5,
+      "acc_tri": 87.5,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 2,
+      "gloss": "Bia",
+      "samples": 8,
+      "acc_front": 75.0,
+      "acc_tri": 100.0,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 223,
+      "gloss": "Ngửi",
+      "samples": 8,
+      "acc_front": 62.5,
+      "acc_tri": 87.5,
+      "gain": 25.0
+    },
+    {
+      "gloss_id": 391,
+      "gloss": "Đọc",
+      "samples": 8,
+      "acc_front": 75.0,
+      "acc_tri": 100.0,
+      "gain": 25.0
+    }
+  ]
+}
