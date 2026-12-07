@@ -1,0 +1,18 @@
+{
+  "experiment_id": "exp3_1_tri_stream_gated_fusion",
+  "architecture": "Multi-Scale Inception 1D-CNN + 1-Layer Bi-GRU + MLP Temporal Attention + Gated View Fusion",
+  "streams": [
+    "front_view",
+    "left_view",
+    "right_view"
+  ],
+  "total_parameters": 1358225,
+  "val_loss": 1.2772036790847778,
+  "val_top_1": 89.03409242630005,
+  "val_top_5": 96.81817889213562,
+  "test_loss": 1.3689593076705933,
+  "test_top_1": 84.48527455329895,
+  "test_top_5": 96.09215259552002,
+  "test_samples": 3429,
+  "gain_vs_single_front": 1.75
+}
