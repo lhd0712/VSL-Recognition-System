@@ -1,0 +1,44 @@
+{
+  "val": {
+    "top_1_acc": 85.625,
+    "top_5_acc": 96.2216,
+    "macro_f1": 85.919,
+    "macro_f1_present": 85.919,
+    "loss": 1.3851
+  },
+  "test": {
+    "top_1_acc": 82.4147,
+    "top_5_acc": 96.6171,
+    "macro_f1": 82.4258,
+    "macro_f1_present": 82.4258,
+    "loss": 1.4065
+  },
+  "test_per_signer": {
+    "008": {
+      "samples": 815,
+      "top_1_acc": 90.9202,
+      "top_5_acc": 99.7546,
+      "macro_f1_present": 89.9714
+    },
+    "016": {
+      "samples": 856,
+      "top_1_acc": 88.785,
+      "top_5_acc": 99.0654,
+      "macro_f1_present": 87.4116
+    },
+    "024": {
+      "samples": 1758,
+      "top_1_acc": 75.3697,
+      "top_5_acc": 93.9704,
+      "macro_f1_present": 74.2901
+    }
+  },
+  "total_params": 736400,
+  "experiment_id": "exp1_2_inception",
+  "feature_dim": 348,
+  "seed": 42,
+  "epochs_trained": 100,
+  "best_epoch": 93,
+  "elapsed_min": 78.57,
+  "checkpoint": "experiments\\exp_348d_clean\\checkpoints\\exp1_2_inception.keras"
+}

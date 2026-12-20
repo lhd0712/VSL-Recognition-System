@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VSL400 — Nhận diện ngôn ngữ ký hiệu thời gian thực</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #162032;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .brand .sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+    main {
+      padding: 16px 20px 28px;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(340px, 0.96fr) minmax(420px, 1.14fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 1040px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .video-box {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      max-height: 490px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .video-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, select, input[type="text"], input[type="number"] {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    input[type="file"] {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    button:hover:not(:disabled) { border-color: var(--accent); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: var(--accent-2); border-color: #3b82f6; }
+    button.danger { background: #7f1d1d; border-color: #b91c1c; }
+    button.ok { background: #14532d; border-color: #16a34a; }
+    button.warn { background: #78350f; border-color: #d97706; }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .status-strip-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .status-strip-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+    @media (max-width: 680px) {
+      .status-strip, .status-strip-4, .status-strip-5 { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+    }
+    .stat-box .lbl { font-size: 0.71rem; color: var(--muted); }
+    .stat-box .val { font-size: 0.90rem; font-weight: 700; margin-top: 2px; }
+
+    .progress-track {
+      height: 7px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      width: 0%;
+      transition: width 0.08s linear;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .compare-grid.dual {
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 720px) {
+      .compare-grid.dual { grid-template-columns: 1fr; }
+    }
+    .compare-grid .card { margin-bottom: 0; }
+
+    .pred-item { margin-bottom: 7px; }
+    .pred-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 3px;
+    }
+    .pred-bar-bg {
+      height: 7px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .pred-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    .pred-item.top1 .pred-bar-fill { background: var(--green); }
+    .pred-item.top1 .pred-head { font-weight: 700; color: #bbf7d0; }
+    .pred-wrap.is-ood { opacity: 0.55; transition: opacity 0.15s; }
+    .ood-banner {
+      display: none;
+      background: #451a03;
+      border: 1px solid #d97706;
+      color: #fde68a;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      margin-bottom: 8px;
+    }
+    .meta-line {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .meta-ok { color: #4ade80; font-weight: 600; }
+    .meta-ood { color: #fbbf24; font-weight: 600; }
+
+    .history-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 44px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      align-items: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e3a5f;
+      border: 1px solid #3b82f6;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.83rem;
+    }
+    .chip small { color: #cbd5e1; font-size: 0.72rem; }
+    .muted { color: var(--muted); font-size: 0.81rem; }
+    .err-box {
+      background: #450a0a;
+      border: 1px solid #dc2626;
+      color: #fecaca;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      margin-top: 8px;
+      display: none;
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+    }
+    @media (max-width: 720px) {
+      .slider-grid { grid-template-columns: 1fr; }
+    }
+    .slider-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.81rem;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+    .slider-item input[type="range"] { width: 100%; margin: 0; }
+    .slider-item .hint { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+
+    .guide-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .guide-list li { margin-bottom: 5px; }
+    .dot-swatch {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .source-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+    .source-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1 id="hdrTitle">Nhận diện VSL400 thời gian thực (348D)</h1>
+      <div class="sub" id="hdrSub">Đang tải cấu hình mô hình 348D · Hiệu chuẩn nhiệt độ &amp; lọc OOD · Chống mờ MJPG 30 FPS</div>
+    </div>
+    <div class="badges">
+      <span class="badge" id="badgeFeature">Đặc trưng: ...</span>
+      <span class="badge" id="badgeMp">MediaPipe: ...</span>
+      <span class="badge" id="badgeDevice">Thiết bị: ...</span>
+      <span class="badge" id="badgeCatalog">Kho Test: ...</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid-main">
+      <!-- CỘT TRÁI: KHUNG HÌNH + ĐỘ TRỄ + HƯỚNG DẪN -->
+      <div>
+        <div class="card">
+          <h2>
+            <span>Khung hình trực tuyến (1:1)</span>
+            <span class="muted" id="liveSourceLabel">Chưa bật nguồn video</span>
+          </h2>
+          <div class="video-box">
+            <img id="liveImg" src="/api/stream" alt="Luồng video trực tuyến" />
+          </div>
+          <div class="progress-track" title="Tiến độ bộ đệm khung hình">
+            <div class="progress-fill" id="bufProgress"></div>
+          </div>
+          <div class="status-strip">
+            <div class="stat-box">
+              <div class="lbl">Trạng thái TBL</div>
+              <div class="val" id="statState">IDLE</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Vùng ký / Chuyển động</div>
+              <div class="val" id="statMotion">Nghỉ · 0.000</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">Đệm / Khuỷu tay</div>
+              <div class="val" id="statFrames">0f · 180°</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">FPS đầu-cuối</div>
+              <div class="val" id="statFps">0.0 FPS</div>
+            </div>
+          </div>
+          <div class="progress-track" style="margin-top: 6px;" title="Mức chuyển động bàn tay (Motion Energy)">
+            <div class="progress-fill" id="motionBar" style="background: linear-gradient(90deg, #64748b, #f59e0b, #22c55e);"></div>
+          </div>
+          <div class="muted" id="lblLastEvent" style="margin-top: 6px;">Sự kiện: Sẵn sàng</div>
+          <div class="err-box" id="liveErrBox"></div>
+        </div>
+
+        <div class="card">
+          <h2>Đo kiểm độ trễ từng công đoạn (ms)</h2>
+          <div class="status-strip-4" id="latencyStrip">
+            <div class="stat-box">
+              <div class="lbl">Đọc / Cắt ảnh</div>
+              <div class="val" id="latCap">0.0 ms</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl">MediaPipe 416</div>
+              <div class="val" id="latMp">0.0 ms</div>
+            </div>
+            <div class="stat-box">
+              <div class="lbl" id="lblPrepDim">Chuẩn hóa 348D</div>
+              <div class="val" id="latPrep">0.0 ms</div>
+            </div>
+            <div class="stat-box" id="boxLatSingle">
+              <div class="lbl">Exp 2.2 (1 góc)</div>
+              <div class="val" id="latInfSingle">0.0 ms</div>
+            </div>
+            <div class="stat-box" id="boxLatTri" style="display: none;">
+              <div class="lbl">Exp 3.1 (3 góc)</div>
+              <div class="val" id="latInfTri">0.0 ms</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Hướng dẫn sử dụng &amp; mẹo giảm mờ khi vung tay nhanh</h2>
+          <ul class="guide-list">
+            <li><strong>Màu khung viền &amp; tự ngắt:</strong> <span class="dot-swatch" style="background:#3b82f6;"></span>Xanh dương = Đang nghỉ (<code>IDLE</code>) · <span class="dot-swatch" style="background:#22c55e;"></span>Xanh lá = Đang ghi cử chỉ (<code>RECORDING</code>) · <span class="dot-swatch" style="background:#f59e0b;"></span>Vàng cam = Nghỉ nhịp sau khi chốt (<code>COOLDOWN</code>). Ký xong chỉ cần <strong>duỗi thẳng tay không hành động</strong> khoảng <code>0,35 giây</code> (hoặc đưa tay ra khỏi khung) để hệ thống tự ngắt và dự đoán ngay.</li>
+            <li><strong>Hỗ trợ webcam yếu &amp; mờ ảnh:</strong> Đã bật <strong>bộ lọc One-Euro</strong> và chuẩn hóa thời gian thực (<code>dt</code>) giúp ổn định ngưỡng từ <code>10–30 FPS</code>, đồng thời hạ ngưỡng bám tay <code>0,35</code> và dùng cổ tay <code>Pose (15, 16)</code> làm dự phòng khi tay vung nhanh bị nhòe.</li>
+            <li><strong>Cách chỉnh nhanh trọng số:</strong> Điều chỉnh <em>Ngưỡng góc khuỷu coi là duỗi thẳng</em> (mặc định <code>150°</code>) phù hợp với tư thế thả tay tự nhiên; quan sát thanh <em>Chuyển động</em> khi ngồi yên và đặt <em>Ngưỡng bắt đầu ký</em> cao hơn mức nền một chút.</li>
+            <li><strong>Đặc trưng 348D sạch &amp; lọc từ chối OOD:</strong> Mặc định dùng mô hình <code>348D</code> (bỏ điểm đầu mắt/tai/mũi và chân dưới hông, giữ miệng–vai–tay–hông) kết hợp hiệu chuẩn nhiệt độ (<code>T</code>), chênh lệch <code>Top1–Top2 (Margin)</code> và <code>Entropy</code> chuẩn hóa để tự động từ chối động tác thừa ngoài 400 từ vựng VSL.</li>
+            <li><strong>Chạy video có sẵn:</strong> Chọn tệp <code>.mp4/.mov/.avi</code> từ máy; tích <em>“Nhận diện trọn video như 1 cử chỉ”</em> cho clip ngắn 1 từ, hoặc bỏ tích để cắt nhiều từ liên tiếp.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI: NGUỒN ĐẦU VÀO + KẾT QUẢ 2 MÔ HÌNH + LỊCH SỬ + TINH CHỈNH -->
+      <div>
+        <div class="card">
+          <h2>
+            <span>Chọn nguồn đầu vào (Webcam / Video có sẵn / Mẫu Test)</span>
+            <span class="muted" id="expectedLabel"></span>
+          </h2>
+
+          <div class="source-box">
+            <div class="source-title">1. Webcam trực tiếp (MJPG 1280×720 · 30 FPS)</div>
+            <div class="row">
+              <label for="camIdx" class="muted">Camera:</label>
+              <input id="camIdx" type="number" min="0" max="5" value="0" style="width: 58px;" />
+              <button class="primary" id="btnStartCam">Bật Webcam</button>
+              <button class="danger" id="btnStopCam">Dừng</button>
+              <label class="row muted" style="margin-left: 4px; cursor: pointer;">
+                <input type="checkbox" id="chkMirror" checked /> Lật gương hiển thị
+              </label>
+            </div>
+          </div>
+
+          <div class="source-box">
+            <div class="source-title">2. Chạy video có sẵn từ máy tính (.mp4, .avi, .mov, .webm)</div>
+            <div class="row" style="margin-bottom: 6px;">
+              <input id="fileUpload" type="file" accept="video/*" style="flex: 1;" />
+              <button class="ok" id="btnUploadVideo">Tải &amp; Chạy video</button>
+            </div>
+            <label class="row muted" style="cursor: pointer;">
+              <input type="checkbox" id="chkWholeClip" checked /> Nhận diện trọn video như 1 cử chỉ (bỏ tích nếu video dài gồm nhiều từ)
+            </label>
+          </div>
+
+          <div class="source-box" style="margin-bottom: 0;">
+            <div class="source-title">3. Chạy thử trên mẫu tập Test VSL400 (<span id="lblTestCount">...</span>)</div>
+            <div class="row" style="margin-bottom: 6px;">
+              <input id="txtFilterSample" type="text" placeholder="Lọc theo tên từ hoặc ID (ví dụ: Anh, Họ hàng)..." style="flex: 1; min-width: 170px;" />
+              <select id="selSignerFilter" title="Lọc theo người ký kiểm thử">
+                <option value="">Cả 3 Signer</option>
+                <option value="008">Signer 008</option>
+                <option value="016">Signer 016</option>
+                <option value="024">Signer 024</option>
+              </select>
+            </div>
+            <label class="row muted" style="margin-bottom: 6px; cursor: pointer;">
+              <input type="checkbox" id="chkDistinctGloss" checked /> Hiển thị 1 mẫu đại diện mỗi từ (đủ 400 từ vựng; bỏ tích để xem nhiều clip trùng từ)
+            </label>
+            <div class="row">
+              <select id="simSelect" style="flex: 1; min-width: 210px;"></select>
+              <button class="ok" id="btnSimVideo">Chạy mẫu</button>
+              <button class="primary" id="btnRandomSample" title="Chọn ngẫu nhiên 1 mẫu trong danh sách và chạy ngay">Ngẫu nhiên</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KẾT QUẢ MÔ HÌNH (1 THẺ HOẶC 2 THẺ TÙY CHẾ ĐỘ WEB) -->
+        <div class="compare-grid" id="compareGrid">
+          <div class="card" id="cardSingle">
+            <h2>
+              <span>Đơn góc (Exp 2.2 Front-View · 348D)</span>
+              <span class="muted" id="badgeSingleMs">—</span>
+            </h2>
+            <div class="ood-banner" id="oodSingleBanner"></div>
+            <div class="pred-wrap" id="wrapSingle">
+              <div id="liveTopKSingle">
+                <div class="muted">Chưa có dự đoán đơn góc.</div>
+              </div>
+            </div>
+            <div class="meta-line" id="metaSingleLine"></div>
+          </div>
+
+          <div class="card" id="cardTri" style="display: none;">
+            <h2>
+              <span>Đa góc (Exp 3.1 Tri-Stream [v,v,v] · 348D)</span>
+              <span class="muted" id="badgeTriMs">—</span>
+            </h2>
+            <div class="ood-banner" id="oodTriBanner"></div>
+            <div class="pred-wrap" id="wrapTri">
+              <div id="liveTopKTri">
+                <div class="muted">Chưa có dự đoán Tri-Stream.</div>
+              </div>
+            </div>
+            <div class="meta-line" id="metaTriLine"></div>
+            <div class="muted" id="liveGammaLine" style="margin-top: 6px; display: none;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>Lịch sử từ vựng đã nhận diện</span>
+            <div class="row">
+              <button id="btnUndoHist">Xóa từ cuối</button>
+              <button id="btnClearHist">Xóa hết</button>
+            </div>
+          </h2>
+          <div class="history-wrap" id="historyWrap">
+            <span class="muted">Các từ nhận diện được sẽ hiển thị tại đây...</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>Tinh chỉnh chế độ &amp; trọng số nhận diện</span>
+            <button id="btnResetCfg">Khôi phục mặc định</button>
+          </h2>
+
+          <div class="row" style="margin-bottom: 10px;">
+            <span class="row" id="modelModeGroup">
+              <label for="selModelMode" class="muted">Mô hình chạy:</label>
+              <select id="selModelMode">
+                <option value="single" selected>Chỉ Đơn góc (Exp 2.2 — khuyến nghị 1 cam)</option>
+                <option value="tristream">Chỉ Đa góc (Exp 3.1 [v, v, v])</option>
+                <option value="both">Chạy song song cả 2 (Exp 2.2 + Exp 3.1)</option>
+              </select>
+            </span>
+
+            <label for="selFraming" class="muted">Khung hình:</label>
+            <select id="selFraming">
+              <option value="letterbox" selected>Góc rộng (Letterbox 16:9→1:1)</option>
+              <option value="crop">Cắt tâm (1:1)</option>
+            </select>
+
+            <label for="selMode" class="muted">Cắt cử chỉ:</label>
+            <select id="selMode">
+              <option value="tbl" selected>TBL tự động</option>
+              <option value="sliding">Trượt FIFO 64</option>
+              <option value="manual">Ghi thủ công</option>
+            </select>
+            <label class="row muted" style="cursor: pointer;">
+              <input type="checkbox" id="chkOneEuro" checked /> Lọc One-Euro (webcam yếu)
+            </label>
+            <label class="row muted" style="cursor: pointer;" title="Từ chối động tác mơ hồ hoặc ngoài 400 từ dựa trên tin cậy, margin và entropy">
+              <input type="checkbox" id="chkOodFilter" checked /> Lọc từ chối OOD
+            </label>
+            <button class="warn" id="btnManual" style="display: none;">Bắt đầu ghi</button>
+          </div>
+
+          <div class="slider-grid">
+            <div class="slider-item">
+              <label for="rngMotion"><span>Ngưỡng chuyển động bắt đầu ký</span><strong id="lblMotion">0.035</strong></label>
+              <input id="rngMotion" type="range" min="0.010" max="0.100" step="0.005" value="0.035" />
+              <div class="hint">Đã chuẩn hóa theo thời gian thực (dt) cho 10–30 FPS.</div>
+            </div>
+
+            <div class="slider-item">
+              <label for="rngStopRatio"><span>Tỉ lệ ngưỡng dừng (so với bắt đầu)</span><strong id="lblStopRatio">0.40</strong></label>
+              <input id="rngStopRatio" type="range" min="0.20" max="0.70" step="0.05" value="0.40" />
+              <div class="hint">Thấp hơn giúp giữ ghi mượt qua điểm chậm đỉnh tay.</div>
+            </div>
+
+            <div class="slider-item">
+              <label for="rngMinSec"><span>Thời lượng tối thiểu 1 từ (giây)</span><strong id="lblMinSec">0.25s</strong></label>
+              <input id="rngMinSec" type="range" min="0.15" max="1.20" step="0.05" value="0.25" />
+              <div class="hint">Ổn định cho cả webcam yếu (12 FPS) lẫn 30 FPS.</div>
+            </div>
+
+            <div class="slider-item">
+              <label for="rngHoldSec"><span>Thời gian duỗi tay nghỉ để chốt (giây)</span><strong id="lblHoldSec">0.35s</strong></label>
+              <input id="rngHoldSec" type="range" min="0.10" max="1.20" step="0.05" value="0.35" />
+              <div class="hint">Giữ tay duỗi thẳng và đứng yên đủ thời gian này sẽ chốt &amp; đoán ngay.</div>
+            </div>
+
+            <div class="slider-item">
+              <label for="rngElbow"><span>Ngưỡng góc khuỷu coi là duỗi thẳng</span><strong id="lblElbow">150°</strong></label>
+              <input id="rngElbow" type="range" min="125" max="175" step="5" value="150" />
+              <div class="hint">Góc khuỷu tay từ ngưỡng này trở lên được tính là đang duỗi tay nghỉ.</div>
+            </div>
+
+            <div class="slider-item">
+              <label for="rngHandConf"><span>Ngưỡng bám bàn tay MediaPipe</span><strong id="lblHandConf">0.35</strong></label>
+              <input id="rngHandConf" type="range" min="0.20" max="0.75" step="0.05" value="0.35" />
+              <div class="hint">Hạ 0,25–0,35 giúp đỡ rớt tay khi vung nhanh bị nhòe.</div>
+            </div>
+
+            <div class="slider-item">
+              <label for="rngConf"><span>Ngưỡng tin cậy tối thiểu / lưu lịch sử</span><strong id="lblConf">0.50</strong></label>
+              <input id="rngConf" type="range" min="0.15" max="0.90" step="0.05" value="0.50" />
+              <div class="hint">Dưới ngưỡng này bị từ chối OOD và không ghi vào dải lịch sử.</div>
+            </div>
+
+            <div class="slider-item">
+              <label for="rngTemp"><span>Nhiệt độ hiệu chuẩn softmax (T)</span><strong id="lblTemp">1.00</strong></label>
+              <input id="rngTemp" type="range" min="0.50" max="2.50" step="0.05" value="1.00" />
+              <div class="hint">T ≈ 0,85 sắc nét trên Val; T &gt; 1,0 làm mềm xác suất để lọc cử chỉ nhiễu.</div>
+            </div>
+
+            <div class="slider-item">
+              <label for="rngMargin"><span>Chênh lệch Top1–Top2 tối thiểu (Margin)</span><strong id="lblMargin">0.15</strong></label>
+              <input id="rngMargin" type="range" min="0.00" max="0.50" step="0.02" value="0.15" />
+              <div class="hint">Từ chối khi 2 nhãn đầu quá sát nhau (cử chỉ nhập nhằng).</div>
+            </div>
+
+            <div class="slider-item">
+              <label for="rngOodEnt"><span>Ngưỡng Entropy chuẩn hóa tối đa (OOD)</span><strong id="lblOodEnt">0.50</strong></label>
+              <input id="rngOodEnt" type="range" min="0.20" max="0.90" step="0.05" value="0.50" />
+              <div class="hint">Entropy cao nghĩa là phân phối dàn trải đều (ngoài từ điển VSL400).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let isModelLocked = false;
+
+    async function apiJson(url, opts = {}) {
+      const resp = await fetch(url, opts);
+      return await resp.json();
+    }
+
+    function applyModelLayout(mode, lockModel = false) {
+      const m = mode || "single";
+      isModelLocked = Boolean(lockModel);
+      const showSingle = (m === "single" || m === "both");
+      const showTri = (m === "tristream" || m === "both");
+      const isBoth = (m === "both");
+
+      document.getElementById("cardSingle").style.display = showSingle ? "block" : "none";
+      document.getElementById("cardTri").style.display = showTri ? "block" : "none";
+      document.getElementById("boxLatSingle").style.display = showSingle ? "block" : "none";
+      document.getElementById("boxLatTri").style.display = showTri ? "block" : "none";
+
+      const grid = document.getElementById("compareGrid");
+      grid.classList.toggle("dual", isBoth);
+
+      const strip = document.getElementById("latencyStrip");
+      strip.className = isBoth ? "status-strip-5" : "status-strip-4";
+
+      document.getElementById("modelModeGroup").style.display = isModelLocked ? "none" : "inline-flex";
+
+      const hdrTitle = document.getElementById("hdrTitle");
+      const hdrSub = document.getElementById("hdrSub");
+      if (m === "single") {
+        document.title = "VSL400 — Web Đơn góc (Front-View · 348D)";
+        hdrTitle.textContent = "Nhận diện VSL400 — Web Đơn góc (Front-View · 348D)";
+        hdrSub.textContent = "Mô hình Đơn góc 348D (Exp 2.2 · Test 84,40%) · Hiệu chuẩn nhiệt độ & lọc OOD · Chống mờ MJPG 30 FPS";
+      } else if (m === "tristream") {
+        document.title = "VSL400 — Web Đa góc (Tri-Stream · 348D)";
+        hdrTitle.textContent = "Nhận diện VSL400 — Web Đa góc (Tri-Stream · 348D)";
+        hdrSub.textContent = "Mô hình Đa góc 348D (Exp 3.1 Tri-Stream [v,v,v] · Test 86,29%) · Hiệu chuẩn nhiệt độ & lọc OOD · Chống mờ MJPG 30 FPS";
+      } else {
+        document.title = "VSL400 — Web Song song 2 mô hình (Exp 2.2 + Exp 3.1 · 348D)";
+        hdrTitle.textContent = "Nhận diện VSL400 — Web Song song 2 mô hình (348D)";
+        hdrSub.textContent = "Chạy song song Đơn góc (Exp 2.2: 84,40%) & Đa góc Tri-Stream (Exp 3.1: 86,29%) · Hiệu chuẩn nhiệt độ & lọc OOD";
+      }
+    }
+
+    function renderTopK(containerEl, items, groundTruth = "") {
+      if (!items || items.length === 0) {
+        containerEl.innerHTML = '<div class="muted">Chưa có dự đoán.</div>';
+        return;
+      }
+      containerEl.innerHTML = items.map((it, idx) => {
+        const pct = (it.prob * 100).toFixed(1);
+        const isMatch = groundTruth && it.gloss === groundTruth;
+        const mark = isMatch ? " ✓" : "";
+        return `
+          <div class="pred-item ${idx === 0 ? "top1" : ""}">
+            <div class="pred-head">
+              <span>${idx + 1}. ${it.gloss}${mark}</span>
+              <span>${pct}%</span>
+            </div>
+            <div class="pred-bar-bg">
+              <div class="pred-bar-fill" style="width: ${Math.min(100, it.prob * 100).toFixed(1)}%"></div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderOodAndMeta(bannerEl, wrapEl, metaEl, meta) {
+      if (!meta) {
+        bannerEl.style.display = "none";
+        wrapEl.classList.remove("is-ood");
+        metaEl.innerHTML = "";
+        return;
+      }
+      const mPct = (Number(meta.margin || 0) * 100).toFixed(1);
+      const entStr = Number(meta.norm_entropy || 0).toFixed(2);
+      const tempStr = Number(meta.temperature || 1.0).toFixed(2);
+      if (meta.is_ood) {
+        bannerEl.style.display = "block";
+        bannerEl.textContent = `⚠ Ngoài từ điển / Từ chối OOD: ${meta.ood_reason || "không đạt ngưỡng"}`;
+        wrapEl.classList.add("is-ood");
+        metaEl.innerHTML = `<span class="meta-ood">⚠ Từ chối OOD</span> · Margin ${mPct}% · Entropy ${entStr} · T=${tempStr}`;
+      } else {
+        bannerEl.style.display = "none";
+        wrapEl.classList.remove("is-ood");
+        metaEl.innerHTML = `<span class="meta-ok">✓ Hợp lệ</span> · Margin ${mPct}% · Entropy ${entStr} · T=${tempStr}`;
+      }
+    }
+
+    async function loadTestSamples() {
+      const q = document.getElementById("txtFilterSample").value.trim();
+      const signer = document.getElementById("selSignerFilter").value;
+      const distinct = document.getElementById("chkDistinctGloss").checked ? "1" : "0";
+      const limit = q ? 250 : 420;
+      const url = `/api/test_samples?q=${encodeURIComponent(q)}&signer=${encodeURIComponent(signer)}&distinct_gloss=${distinct}&limit=${limit}`;
+      const res = await apiJson(url);
+      const items = res.items || [];
+      const sel = document.getElementById("simSelect");
+      sel.innerHTML = items.map((s) =>
+        `<option value="${s.video_id}">${s.gloss} · #${s.video_id} (Signer ${s.signer_id}, ${s.num_frames}f)</option>`
+      ).join("");
+      document.getElementById("lblTestCount").textContent = `${items.length} / ${res.matched_total} mẫu`;
+    }
+
+    function syncControlsFromState(st) {
+      if (!st || !st.tunable) return;
+      const t = st.tunable;
+      const mMode = st.model_mode || "single";
+      const mLocked = Boolean(st.lock_model_mode);
+      applyModelLayout(mMode, mLocked);
+
+      document.getElementById("badgeFeature").textContent = "Đặc trưng: 348D";
+      document.getElementById("lblPrepDim").textContent = "Chuẩn hóa 348D";
+
+      document.getElementById("selModelMode").value = mMode;
+      document.getElementById("selFraming").value = st.framing_mode || "letterbox";
+      document.getElementById("selMode").value = st.buffer.mode === "whole_clip" ? "tbl" : (st.buffer.mode || "tbl");
+      document.getElementById("chkMirror").checked = Boolean(st.mirror_display);
+      document.getElementById("chkOneEuro").checked = t.enable_one_euro !== false;
+      document.getElementById("chkOodFilter").checked = t.enable_ood_filter !== false;
+
+      document.getElementById("rngMotion").value = t.motion_start_thresh;
+      document.getElementById("lblMotion").textContent = Number(t.motion_start_thresh).toFixed(3);
+
+      document.getElementById("rngStopRatio").value = t.motion_stop_ratio;
+      document.getElementById("lblStopRatio").textContent = Number(t.motion_stop_ratio).toFixed(2);
+
+      document.getElementById("rngMinSec").value = t.tbl_min_duration_sec;
+      document.getElementById("lblMinSec").textContent = `${Number(t.tbl_min_duration_sec).toFixed(2)}s`;
+
+      document.getElementById("rngHoldSec").value = t.tbl_rest_hold_sec;
+      document.getElementById("lblHoldSec").textContent = `${Number(t.tbl_rest_hold_sec).toFixed(2)}s`;
+
+      document.getElementById("rngElbow").value = t.tbl_elbow_angle_deg;
+      document.getElementById("lblElbow").textContent = `${Math.round(t.tbl_elbow_angle_deg)}°`;
+
+      document.getElementById("rngHandConf").value = t.min_hand_conf;
+      document.getElementById("lblHandConf").textContent = Number(t.min_hand_conf).toFixed(2);
+
+      document.getElementById("rngConf").value = t.min_confidence;
+      document.getElementById("lblConf").textContent = Number(t.min_confidence).toFixed(2);
+
+      document.getElementById("rngTemp").value = t.temperature ?? 1.0;
+      document.getElementById("lblTemp").textContent = Number(t.temperature ?? 1.0).toFixed(2);
+
+      document.getElementById("rngMargin").value = t.min_margin ?? 0.15;
+      document.getElementById("lblMargin").textContent = Number(t.min_margin ?? 0.15).toFixed(2);
+
+      document.getElementById("rngOodEnt").value = t.ood_max_entropy ?? 0.50;
+      document.getElementById("lblOodEnt").textContent = Number(t.ood_max_entropy ?? 0.50).toFixed(2);
+    }
+
+    async function initApp() {
+      const health = await apiJson("/api/health");
+      applyModelLayout(health.live_model_mode || "single", Boolean(health.lock_model_mode));
+      document.getElementById("badgeFeature").textContent = `Đặc trưng: ${health.feature_mode} (${health.feature_dim}D)`;
+      document.getElementById("badgeMp").textContent = `MediaPipe: ${health.mediapipe_input_size}×${health.mediapipe_input_size}`;
+      document.getElementById("badgeDevice").textContent = `Thiết bị: ${health.device}`;
+      document.getElementById("badgeCatalog").textContent = `Kho Test: ${health.test_samples_count} mẫu`;
+      await loadTestSamples();
+      const st = await apiJson("/api/state");
+      syncControlsFromState(st);
+    }
+
+    async function pollLiveState() {
+      try {
+        const st = await apiJson("/api/state");
+        applyModelLayout(st.model_mode || "single", Boolean(st.lock_model_mode));
+        document.getElementById("liveSourceLabel").textContent = st.source_label || "Sẵn sàng";
+        document.getElementById("expectedLabel").textContent = st.expected_gloss ? `Nhãn gốc: ${st.expected_gloss}` : "";
+        document.getElementById("statState").textContent = st.buffer.state;
+
+        const zoneTxt = st.buffer.in_signing_zone ? "Trong vùng" : "Đang nghỉ";
+        const mot = Number(st.buffer.motion_energy || 0);
+        const srcTag = st.buffer.motion_source === "pose_fallback" ? " [Pose]" : "";
+        document.getElementById("statMotion").textContent = `${zoneTxt} · ${mot.toFixed(3)}${srcTag}`;
+        document.getElementById("statFrames").textContent = `${st.buffer.buffered_frames}f · ${st.buffer.min_elbow_deg}°`;
+        document.getElementById("statFps").textContent = `${st.latency.fps.toFixed(1)} FPS`;
+        document.getElementById("bufProgress").style.width = `${Math.round(st.buffer.progress_ratio * 100)}%`;
+
+        const motThresh = (st.tunable && st.tunable.motion_start_thresh) || 0.035;
+        const motPct = Math.min(100, Math.round((mot / Math.max(0.012, motThresh)) * 50));
+        document.getElementById("motionBar").style.width = `${motPct}%`;
+
+        document.getElementById("badgeFeature").textContent = "Đặc trưng: 348D";
+        document.getElementById("lblPrepDim").textContent = "Chuẩn hóa 348D";
+
+        if (st.buffer.last_event) {
+          const evEl = document.getElementById("lblLastEvent");
+          evEl.textContent = `Sự kiện: ${st.buffer.last_event}`;
+          if (st.buffer.last_event.startsWith("Đã chốt") || st.buffer.last_event.startsWith("Đã dự đoán")) {
+            evEl.style.color = "#4ade80";
+          } else if (st.buffer.last_event.startsWith("Bỏ qua") || st.buffer.last_event.startsWith("Từ chối OOD")) {
+            evEl.style.color = "#fbbf24";
+          } else {
+            evEl.style.color = "var(--muted)";
+          }
+        }
+
+        document.getElementById("latCap").textContent = `${st.latency.capture_ms.toFixed(1)} ms`;
+        document.getElementById("latMp").textContent = `${st.latency.mediapipe_ms.toFixed(1)} ms`;
+        document.getElementById("latPrep").textContent = `${st.latency.preprocess_ms.toFixed(1)} ms`;
+        document.getElementById("latInfSingle").textContent = `${st.latency.infer_ms_single.toFixed(1)} ms`;
+        document.getElementById("latInfTri").textContent = `${st.latency.infer_ms_tri.toFixed(1)} ms`;
+
+        document.getElementById("badgeSingleMs").textContent = st.latency.infer_ms_single > 0 ? `${st.latency.infer_ms_single.toFixed(1)} ms` : "—";
+        document.getElementById("badgeTriMs").textContent = st.latency.infer_ms_tri > 0 ? `${st.latency.infer_ms_tri.toFixed(1)} ms` : "—";
+
+        const errBox = document.getElementById("liveErrBox");
+        if (st.last_error) {
+          errBox.style.display = "block";
+          errBox.textContent = st.last_error;
+        } else {
+          errBox.style.display = "none";
+        }
+
+        renderTopK(document.getElementById("liveTopKSingle"), st.top_k_single, st.expected_gloss);
+        renderTopK(document.getElementById("liveTopKTri"), st.top_k_tri, st.expected_gloss);
+        renderOodAndMeta(
+          document.getElementById("oodSingleBanner"),
+          document.getElementById("wrapSingle"),
+          document.getElementById("metaSingleLine"),
+          st.pred_meta_single
+        );
+        renderOodAndMeta(
+          document.getElementById("oodTriBanner"),
+          document.getElementById("wrapTri"),
+          document.getElementById("metaTriLine"),
+          st.pred_meta_tri
+        );
+
+        const gammaEl = document.getElementById("liveGammaLine");
+        if (st.gate_weights && (st.model_mode === "both" || st.model_mode === "tristream")) {
+          const g = st.gate_weights;
+          gammaEl.style.display = "block";
+          gammaEl.textContent = `Cổng γ (F/L/R): ${(g.front * 100).toFixed(1)}% / ${(g.left * 100).toFixed(1)}% / ${(g.right * 100).toFixed(1)}%`;
+        } else {
+          gammaEl.style.display = "none";
+        }
+
+        const hWrap = document.getElementById("historyWrap");
+        if (!st.history || st.history.length === 0) {
+          hWrap.innerHTML = '<span class="muted">Các từ nhận diện được sẽ hiển thị tại đây...</span>';
+        } else {
+          hWrap.innerHTML = st.history.map((h) => {
+            const triPart = h.tri_gloss ? ` · Tri: ${h.tri_gloss} ${(h.tri_prob * 100).toFixed(0)}%` : "";
+            return `<span class="chip"><strong>${h.gloss}</strong><small>${(h.prob * 100).toFixed(0)}%${triPart} · ${h.time}</small></span>`;
+          }).join("");
+        }
+
+        const isManual = st.buffer.mode === "manual";
+        const btnManual = document.getElementById("btnManual");
+        btnManual.style.display = isManual ? "inline-block" : "none";
+        const manualRec = st.buffer.state === "RECORDING" && isManual;
+        btnManual.textContent = manualRec ? "Dừng & Dự đoán" : "Bắt đầu ghi";
+      } catch (e) {
+        // Ignore transient poll errors
+      }
+    }
+
+    document.getElementById("btnStartCam").addEventListener("click", async () => {
+      const idx = parseInt(document.getElementById("camIdx").value || "0", 10);
+      await apiJson("/api/camera/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ camera_index: idx }),
+      });
+      pollLiveState();
+    });
+
+    document.getElementById("btnStopCam").addEventListener("click", async () => {
+      await apiJson("/api/camera/stop", { method: "POST" });
+      pollLiveState();
+    });
+
+    document.getElementById("btnUploadVideo").addEventListener("click", async () => {
+      const inp = document.getElementById("fileUpload");
+      const file = inp.files && inp.files[0];
+      if (!file) {
+        alert("Vui lòng chọn một tệp video (.mp4, .avi, .mov, .webm) từ máy trước.");
+        return;
+      }
+      const whole = document.getElementById("chkWholeClip").checked ? "1" : "0";
+      const url = `/api/upload_video?filename=${encodeURIComponent(file.name)}&whole_clip=${whole}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/octet-stream" },
+        body: file,
+      }).then((r) => r.json());
+      if (!res.ok) {
+        alert(res.error || "Không thể nạp video");
+      }
+      pollLiveState();
+    });
+
+    document.getElementById("txtFilterSample").addEventListener("input", loadTestSamples);
+    document.getElementById("selSignerFilter").addEventListener("change", loadTestSamples);
+    document.getElementById("chkDistinctGloss").addEventListener("change", loadTestSamples);
+
+    document.getElementById("btnSimVideo").addEventListener("click", async () => {
+      const vid = document.getElementById("simSelect").value;
+      if (!vid) return;
+      await apiJson("/api/simulate_video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ video_id: vid }),
+      });
+      pollLiveState();
+    });
+
+    document.getElementById("btnRandomSample").addEventListener("click", async () => {
+      const sel = document.getElementById("simSelect");
+      if (!sel.options || sel.options.length === 0) return;
+      const ridx = Math.floor(Math.random() * sel.options.length);
+      sel.selectedIndex = ridx;
+      await apiJson("/api/simulate_video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ video_id: sel.value }),
+      });
+      pollLiveState();
+    });
+
+    async function pushConfig() {
+      const payload = {
+        framing_mode: document.getElementById("selFraming").value,
+        mode: document.getElementById("selMode").value,
+        mirror_display: document.getElementById("chkMirror").checked,
+        enable_one_euro: document.getElementById("chkOneEuro").checked,
+        enable_ood_filter: document.getElementById("chkOodFilter").checked,
+        motion_start_thresh: parseFloat(document.getElementById("rngMotion").value),
+        motion_stop_ratio: parseFloat(document.getElementById("rngStopRatio").value),
+        tbl_min_duration_sec: parseFloat(document.getElementById("rngMinSec").value),
+        tbl_rest_hold_sec: parseFloat(document.getElementById("rngHoldSec").value),
+        tbl_elbow_angle_deg: parseFloat(document.getElementById("rngElbow").value),
+        min_hand_conf: parseFloat(document.getElementById("rngHandConf").value),
+        min_confidence: parseFloat(document.getElementById("rngConf").value),
+        temperature: parseFloat(document.getElementById("rngTemp").value),
+        min_margin: parseFloat(document.getElementById("rngMargin").value),
+        ood_max_entropy: parseFloat(document.getElementById("rngOodEnt").value),
+      };
+      if (!isModelLocked) {
+        payload.model_mode = document.getElementById("selModelMode").value;
+      }
+
+      document.getElementById("lblMotion").textContent = payload.motion_start_thresh.toFixed(3);
+      document.getElementById("lblStopRatio").textContent = payload.motion_stop_ratio.toFixed(2);
+      document.getElementById("lblMinSec").textContent = `${payload.tbl_min_duration_sec.toFixed(2)}s`;
+      document.getElementById("lblHoldSec").textContent = `${payload.tbl_rest_hold_sec.toFixed(2)}s`;
+      document.getElementById("lblElbow").textContent = `${Math.round(payload.tbl_elbow_angle_deg)}°`;
+      document.getElementById("lblHandConf").textContent = payload.min_hand_conf.toFixed(2);
+      document.getElementById("lblConf").textContent = payload.min_confidence.toFixed(2);
+      document.getElementById("lblTemp").textContent = payload.temperature.toFixed(2);
+      document.getElementById("lblMargin").textContent = payload.min_margin.toFixed(2);
+      document.getElementById("lblOodEnt").textContent = payload.ood_max_entropy.toFixed(2);
+
+      const res = await apiJson("/api/config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (res && res.state) syncControlsFromState(res.state);
+      pollLiveState();
+    }
+
+    [
+      "selModelMode", "selFraming", "selMode", "chkMirror", "chkOneEuro", "chkOodFilter",
+      "rngMotion", "rngStopRatio", "rngMinSec", "rngHoldSec",
+      "rngElbow", "rngHandConf", "rngConf", "rngTemp", "rngMargin", "rngOodEnt",
+    ].forEach((id) => {
+      const el = document.getElementById(id);
+      const evt = el.tagName === "INPUT" && el.type === "range" ? "input" : "change";
+      el.addEventListener(evt, pushConfig);
+    });
+
+    document.getElementById("btnResetCfg").addEventListener("click", async () => {
+      const res = await apiJson("/api/config/reset", { method: "POST" });
+      if (res.ok && res.state) syncControlsFromState(res.state);
+      pollLiveState();
+    });
+
+    document.getElementById("btnManual").addEventListener("click", async () => {
+      await apiJson("/api/manual/toggle", { method: "POST" });
+      pollLiveState();
+    });
+    document.getElementById("btnUndoHist").addEventListener("click", async () => {
+      await apiJson("/api/history/undo", { method: "POST" });
+      pollLiveState();
+    });
+    document.getElementById("btnClearHist").addEventListener("click", async () => {
+      await apiJson("/api/history/clear", { method: "POST" });
+      pollLiveState();
+    });
+
+    initApp();
+    setInterval(pollLiveState, 220);
+  </script>
+</body>
+</html>

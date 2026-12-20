@@ -1,0 +1,82 @@
+{
+  "val": {
+    "top_1_acc": 86.7045,
+    "top_5_acc": 96.3636,
+    "macro_f1": 87.1314,
+    "macro_f1_present": 87.1314,
+    "loss": 1.3483
+  },
+  "test": {
+    "top_1_acc": 84.3978,
+    "top_5_acc": 96.4129,
+    "macro_f1": 84.3829,
+    "macro_f1_present": 84.3829,
+    "loss": 1.3713
+  },
+  "test_per_signer": {
+    "008": {
+      "samples": 815,
+      "top_1_acc": 92.7607,
+      "top_5_acc": 99.7546,
+      "macro_f1_present": 91.6397
+    },
+    "016": {
+      "samples": 856,
+      "top_1_acc": 90.1869,
+      "top_5_acc": 98.8318,
+      "macro_f1_present": 89.187
+    },
+    "024": {
+      "samples": 1758,
+      "top_1_acc": 77.7019,
+      "top_5_acc": 93.686,
+      "macro_f1_present": 76.4663
+    }
+  },
+  "total_params": 769424,
+  "experiment_id": "exp2_2_cosine_swa_seed42",
+  "feature_dim": 348,
+  "seed": 42,
+  "epochs_trained": 100,
+  "best_epoch": 95,
+  "elapsed_min": 92.64,
+  "checkpoint_best": "experiments\\exp_348d_clean\\checkpoints\\vsl400_exp2_2_348d_best_seed42.keras",
+  "checkpoint_swa": "experiments\\exp_348d_clean\\checkpoints\\vsl400_exp2_2_348d_swa_seed42.keras",
+  "swa_eval": {
+    "val": {
+      "top_1_acc": 86.5625,
+      "top_5_acc": 96.3352,
+      "macro_f1": 86.9407,
+      "macro_f1_present": 86.9407,
+      "loss": 1.3576
+    },
+    "test": {
+      "top_1_acc": 84.1062,
+      "top_5_acc": 96.5296,
+      "macro_f1": 84.0909,
+      "macro_f1_present": 84.0909,
+      "loss": 1.3804
+    },
+    "test_per_signer": {
+      "008": {
+        "samples": 815,
+        "top_1_acc": 92.5153,
+        "top_5_acc": 99.6319,
+        "macro_f1_present": 91.3538
+      },
+      "016": {
+        "samples": 856,
+        "top_1_acc": 89.0187,
+        "top_5_acc": 98.4813,
+        "macro_f1_present": 87.6001
+      },
+      "024": {
+        "samples": 1758,
+        "top_1_acc": 77.8157,
+        "top_5_acc": 94.1411,
+        "macro_f1_present": 76.651
+      }
+    },
+    "total_params": 769424
+  }
+}

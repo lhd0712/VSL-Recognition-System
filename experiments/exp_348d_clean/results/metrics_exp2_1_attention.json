@@ -1,0 +1,44 @@
+{
+  "val": {
+    "top_1_acc": 86.2216,
+    "top_5_acc": 96.1932,
+    "macro_f1": 86.4411,
+    "macro_f1_present": 86.4411,
+    "loss": 1.3794
+  },
+  "test": {
+    "top_1_acc": 82.5022,
+    "top_5_acc": 96.4713,
+    "macro_f1": 82.349,
+    "macro_f1_present": 82.349,
+    "loss": 1.4198
+  },
+  "test_per_signer": {
+    "008": {
+      "samples": 815,
+      "top_1_acc": 90.9202,
+      "top_5_acc": 99.3865,
+      "macro_f1_present": 89.4889
+    },
+    "016": {
+      "samples": 856,
+      "top_1_acc": 87.5,
+      "top_5_acc": 98.9486,
+      "macro_f1_present": 86.3554
+    },
+    "024": {
+      "samples": 1758,
+      "top_1_acc": 76.1661,
+      "top_5_acc": 93.9135,
+      "macro_f1_present": 75.1843
+    }
+  },
+  "total_params": 769424,
+  "experiment_id": "exp2_1_attention",
+  "feature_dim": 348,
+  "seed": 42,
+  "epochs_trained": 77,
+  "best_epoch": 67,
+  "elapsed_min": 81.64,
+  "checkpoint": "experiments\\exp_348d_clean\\checkpoints\\exp2_1_attention.keras"
+}

@@ -1,0 +1,44 @@
+{
+  "val": {
+    "top_1_acc": 84.1761,
+    "top_5_acc": 95.483,
+    "macro_f1": 84.2836,
+    "macro_f1_present": 84.2836,
+    "loss": 1.4565
+  },
+  "test": {
+    "top_1_acc": 80.3733,
+    "top_5_acc": 96.5296,
+    "macro_f1": 80.1387,
+    "macro_f1_present": 80.1387,
+    "loss": 1.4627
+  },
+  "test_per_signer": {
+    "008": {
+      "samples": 815,
+      "top_1_acc": 88.4663,
+      "top_5_acc": 99.0184,
+      "macro_f1_present": 87.4337
+    },
+    "016": {
+      "samples": 856,
+      "top_1_acc": 85.2804,
+      "top_5_acc": 98.8318,
+      "macro_f1_present": 83.7878
+    },
+    "024": {
+      "samples": 1758,
+      "top_1_acc": 74.2321,
+      "top_5_acc": 94.2548,
+      "macro_f1_present": 72.9259
+    }
+  },
+  "total_params": 385104,
+  "experiment_id": "exp1_1_baseline",
+  "feature_dim": 348,
+  "seed": 42,
+  "epochs_trained": 100,
+  "best_epoch": 99,
+  "elapsed_min": 32.77,
+  "checkpoint": "experiments\\exp_348d_clean\\checkpoints\\exp1_1_baseline.keras"
+}

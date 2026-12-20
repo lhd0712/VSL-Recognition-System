@@ -1,0 +1,49 @@
+{
+  "val": {
+    "top_1_acc": 89.5739,
+    "top_5_acc": 97.2443,
+    "macro_f1": 89.9728,
+    "macro_f1_present": 89.9728,
+    "loss": 1.244
+  },
+  "test": {
+    "top_1_acc": 86.2934,
+    "top_5_acc": 97.142,
+    "macro_f1": 86.2964,
+    "macro_f1_present": 86.2964,
+    "loss": 1.3088
+  },
+  "test_per_signer": {
+    "008": {
+      "samples": 815,
+      "top_1_acc": 94.7239,
+      "top_5_acc": 99.8773,
+      "macro_f1_present": 94.2607
+    },
+    "016": {
+      "samples": 856,
+      "top_1_acc": 91.8224,
+      "top_5_acc": 99.1822,
+      "macro_f1_present": 90.7471
+    },
+    "024": {
+      "samples": 1758,
+      "top_1_acc": 79.6928,
+      "top_5_acc": 94.8805,
+      "macro_f1_present": 78.7878
+    }
+  },
+  "total_params": 1332113,
+  "gate_weights": {
+    "front_mean_pct": 73.2,
+    "left_mean_pct": 10.67,
+    "right_mean_pct": 16.14,
+    "side_view_prioritized_pct": 13.27,
+    "side_view_prioritized_count": 455
+  },
+  "experiment_id": "exp3_1_gated_fusion_seed2026",
+  "feature_dim": 348,
+  "seed": 2026,
+  "elapsed_min": 72.09,
+  "checkpoint": "experiments\\exp_348d_clean\\checkpoints\\vsl400_exp3_1_348d_best_seed2026.keras"
+}
