@@ -1,0 +1,44 @@
+{
+  "val": {
+    "top_1_acc": 85.7102,
+    "top_5_acc": 96.2784,
+    "macro_f1": 85.9764,
+    "macro_f1_present": 85.9764,
+    "loss": 1.3707
+  },
+  "test": {
+    "top_1_acc": 82.2106,
+    "top_5_acc": 95.713,
+    "macro_f1": 82.3405,
+    "macro_f1_present": 82.3405,
+    "loss": 1.4421
+  },
+  "test_per_signer": {
+    "008": {
+      "samples": 815,
+      "top_1_acc": 92.5153,
+      "top_5_acc": 99.6319,
+      "macro_f1_present": 91.5376
+    },
+    "016": {
+      "samples": 856,
+      "top_1_acc": 87.8505,
+      "top_5_acc": 98.4813,
+      "macro_f1_present": 86.6473
+    },
+    "024": {
+      "samples": 1758,
+      "top_1_acc": 74.6871,
+      "top_5_acc": 92.5484,
+      "macro_f1_present": 73.763
+    }
+  },
+  "total_params": 834192,
+  "experiment_id": "exp1_3_bilstm",
+  "feature_dim": 348,
+  "seed": 42,
+  "epochs_trained": 100,
+  "best_epoch": 97,
+  "elapsed_min": 97.3,
+  "checkpoint": "experiments\\exp_348d_clean\\checkpoints\\exp1_3_bilstm.keras"
+}

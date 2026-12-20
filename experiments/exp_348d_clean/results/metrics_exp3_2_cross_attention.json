@@ -1,0 +1,43 @@
+{
+  "val": {
+    "top_1_acc": 89.0909,
+    "top_5_acc": 97.017,
+    "macro_f1": 89.4468,
+    "macro_f1_present": 89.4468,
+    "loss": 1.4267
+  },
+  "test": {
+    "top_1_acc": 86.2351,
+    "top_5_acc": 97.0837,
+    "macro_f1": 86.2947,
+    "macro_f1_present": 86.2947,
+    "loss": 1.4756
+  },
+  "test_per_signer": {
+    "008": {
+      "samples": 815,
+      "top_1_acc": 93.6196,
+      "top_5_acc": 99.7546,
+      "macro_f1_present": 92.5798
+    },
+    "016": {
+      "samples": 856,
+      "top_1_acc": 91.472,
+      "top_5_acc": 98.9486,
+      "macro_f1_present": 90.8816
+    },
+    "024": {
+      "samples": 1758,
+      "top_1_acc": 80.2617,
+      "top_5_acc": 94.9374,
+      "macro_f1_present": 79.3898
+    }
+  },
+  "total_params": 2123153,
+  "experiment_id": "exp3_2_cross_attention",
+  "feature_dim": 348,
+  "seed": 42,
+  "used_swa": false,
+  "elapsed_min": 132.53,
+  "checkpoint": "experiments\\exp_348d_clean\\checkpoints\\vsl400_exp3_2_cross_attention_348d_best.keras"
+}

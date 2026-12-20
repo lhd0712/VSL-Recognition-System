@@ -1,0 +1,42 @@
+{
+  "val": {
+    "top_1_acc": 89.5739,
+    "top_5_acc": 97.358,
+    "macro_f1": 89.931,
+    "macro_f1_present": 89.931,
+    "loss": 1.2366
+  },
+  "test": {
+    "top_1_acc": 85.7976,
+    "top_5_acc": 96.7921,
+    "macro_f1": 85.8637,
+    "macro_f1_present": 85.8637,
+    "loss": 1.3158
+  },
+  "test_per_signer": {
+    "008": {
+      "samples": 815,
+      "top_1_acc": 93.865,
+      "top_5_acc": 99.8773,
+      "macro_f1_present": 92.9536
+    },
+    "016": {
+      "samples": 856,
+      "top_1_acc": 92.0561,
+      "top_5_acc": 98.9486,
+      "macro_f1_present": 91.4049
+    },
+    "024": {
+      "samples": 1758,
+      "top_1_acc": 79.0102,
+      "top_5_acc": 94.3117,
+      "macro_f1_present": 78.0985
+    }
+  },
+  "total_params": 1200784,
+  "experiment_id": "exp3_0_simple_concat",
+  "feature_dim": 348,
+  "seed": 42,
+  "elapsed_min": 45.72,
+  "checkpoint": "experiments\\exp_348d_clean\\checkpoints\\vsl400_exp3_0_simple_concat_348d_best.keras"
+}

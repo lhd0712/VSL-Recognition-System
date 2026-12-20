@@ -1,0 +1,210 @@
+{
+  "source_model": "exp2_1_attention.keras",
+  "split_used": "val_front_348d",
+  "val_samples_total": 3520,
+  "class_weight_factor": 1.8,
+  "hard_class_ids": [
+    318,
+    120,
+    323,
+    152,
+    175,
+    310,
+    147,
+    231,
+    309,
+    279,
+    358,
+    143,
+    271,
+    13,
+    163,
+    362,
+    365,
+    179,
+    136,
+    304,
+    348,
+    274,
+    2,
+    111,
+    301
+  ],
+  "hard_classes_detail": [
+    {
+      "class_id": 318,
+      "gloss": "Thứ ba",
+      "val_samples": 9,
+      "val_correct": 2,
+      "val_top1_acc": 22.22
+    },
+    {
+      "class_id": 120,
+      "gloss": "Giỏi",
+      "val_samples": 8,
+      "val_correct": 2,
+      "val_top1_acc": 25.0
+    },
+    {
+      "class_id": 323,
+      "gloss": "Thứ tư",
+      "val_samples": 7,
+      "val_correct": 2,
+      "val_top1_acc": 28.57
+    },
+    {
+      "class_id": 152,
+      "gloss": "Không nên",
+      "val_samples": 10,
+      "val_correct": 3,
+      "val_top1_acc": 30.0
+    },
+    {
+      "class_id": 175,
+      "gloss": "Màu vàng",
+      "val_samples": 10,
+      "val_correct": 3,
+      "val_top1_acc": 30.0
+    },
+    {
+      "class_id": 310,
+      "gloss": "Thơm",
+      "val_samples": 12,
+      "val_correct": 4,
+      "val_top1_acc": 33.33
+    },
+    {
+      "class_id": 147,
+      "gloss": "Khóc",
+      "val_samples": 8,
+      "val_correct": 3,
+      "val_top1_acc": 37.5
+    },
+    {
+      "class_id": 231,
+      "gloss": "Nhạt",
+      "val_samples": 10,
+      "val_correct": 4,
+      "val_top1_acc": 40.0
+    },
+    {
+      "class_id": 309,
+      "gloss": "Thú vị",
+      "val_samples": 12,
+      "val_correct": 5,
+      "val_top1_acc": 41.67
+    },
+    {
+      "class_id": 279,
+      "gloss": "Sinh viên",
+      "val_samples": 7,
+      "val_correct": 3,
+      "val_top1_acc": 42.86
+    },
+    {
+      "class_id": 358,
+      "gloss": "Xe buýt",
+      "val_samples": 7,
+      "val_correct": 3,
+      "val_top1_acc": 42.86
+    },
+    {
+      "class_id": 143,
+      "gloss": "Kem",
+      "val_samples": 9,
+      "val_correct": 4,
+      "val_top1_acc": 44.44
+    },
+    {
+      "class_id": 271,
+      "gloss": "Rượu",
+      "val_samples": 9,
+      "val_correct": 4,
+      "val_top1_acc": 44.44
+    },
+    {
+      "class_id": 13,
+      "gloss": "Bánh chưng",
+      "val_samples": 11,
+      "val_correct": 5,
+      "val_top1_acc": 45.45
+    },
+    {
+      "class_id": 163,
+      "gloss": "Làm việc",
+      "val_samples": 11,
+      "val_correct": 5,
+      "val_top1_acc": 45.45
+    },
+    {
+      "class_id": 362,
+      "gloss": "Xem",
+      "val_samples": 11,
+      "val_correct": 5,
+      "val_top1_acc": 45.45
+    },
+    {
+      "class_id": 365,
+      "gloss": "Xôi",
+      "val_samples": 14,
+      "val_correct": 7,
+      "val_top1_acc": 50.0
+    },
+    {
+      "class_id": 179,
+      "gloss": "Màu đỏ",
+      "val_samples": 10,
+      "val_correct": 5,
+      "val_top1_acc": 50.0
+    },
+    {
+      "class_id": 136,
+      "gloss": "Hôi",
+      "val_samples": 8,
+      "val_correct": 4,
+      "val_top1_acc": 50.0
+    },
+    {
+      "class_id": 304,
+      "gloss": "Tháng tám",
+      "val_samples": 8,
+      "val_correct": 4,
+      "val_top1_acc": 50.0
+    },
+    {
+      "class_id": 348,
+      "gloss": "Uống",
+      "val_samples": 8,
+      "val_correct": 4,
+      "val_top1_acc": 50.0
+    },
+    {
+      "class_id": 274,
+      "gloss": "Rộng",
+      "val_samples": 11,
+      "val_correct": 6,
+      "val_top1_acc": 54.55
+    },
+    {
+      "class_id": 2,
+      "gloss": "Bia",
+      "val_samples": 9,
+      "val_correct": 5,
+      "val_top1_acc": 55.56
+    },
+    {
+      "class_id": 111,
+      "gloss": "Giày",
+      "val_samples": 9,
+      "val_correct": 5,
+      "val_top1_acc": 55.56
+    },
+    {
+      "class_id": 301,
+      "gloss": "Tháng một",
+      "val_samples": 9,
+      "val_correct": 5,
+      "val_top1_acc": 55.56
+    }
+  ]
+}

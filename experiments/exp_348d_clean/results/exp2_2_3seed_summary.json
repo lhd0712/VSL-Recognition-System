@@ -1,0 +1,118 @@
+{
+  "model_group": "exp2_2_cosine_swa_348d",
+  "feature_dim": 348,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "val_top_1_acc": {
+    "mean": 86.6288,
+    "std": 0.0715,
+    "min": 86.5625,
+    "max": 86.7045
+  },
+  "val_macro_f1": {
+    "mean": 87.0257,
+    "std": 0.107,
+    "min": 86.9174,
+    "max": 87.1314
+  },
+  "test_loss": {
+    "mean": 1.3774,
+    "std": 0.0077,
+    "min": 1.3713,
+    "max": 1.386
+  },
+  "test_top_1_acc": {
+    "mean": 84.0575,
+    "std": 0.425,
+    "min": 83.5812,
+    "max": 84.3978
+  },
+  "test_top_5_acc": {
+    "mean": 96.3449,
+    "std": 0.1178,
+    "min": 96.2088,
+    "max": 96.4129
+  },
+  "test_macro_f1": {
+    "mean": 83.9693,
+    "std": 0.5449,
+    "min": 83.3519,
+    "max": 84.3829
+  },
+  "test_per_signer": {
+    "008": {
+      "top_1_acc": {
+        "mean": 92.6789,
+        "std": 0.2554,
+        "min": 92.3926,
+        "max": 92.8834
+      },
+      "top_5_acc": {
+        "mean": 99.6728,
+        "std": 0.0708,
+        "min": 99.6319,
+        "max": 99.7546
+      }
+    },
+    "016": {
+      "top_1_acc": {
+        "mean": 89.7585,
+        "std": 0.4721,
+        "min": 89.2523,
+        "max": 90.1869
+      },
+      "top_5_acc": {
+        "mean": 98.5982,
+        "std": 0.3091,
+        "min": 98.2477,
+        "max": 98.8318
+      }
+    },
+    "024": {
+      "top_1_acc": {
+        "mean": 77.2848,
+        "std": 0.497,
+        "min": 76.7349,
+        "max": 77.7019
+      },
+      "top_5_acc": {
+        "mean": 93.705,
+        "std": 0.3133,
+        "min": 93.4016,
+        "max": 94.0273
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "val_top_1": 86.7045,
+      "test_top_1": 84.3978,
+      "test_top_5": 96.4129,
+      "test_macro_f1": 84.3829,
+      "test_loss": 1.3713,
+      "elapsed_min": 92.64
+    },
+    {
+      "seed": 123,
+      "val_top_1": 86.6193,
+      "test_top_1": 84.1936,
+      "test_top_5": 96.4129,
+      "test_macro_f1": 84.1731,
+      "test_loss": 1.3749,
+      "elapsed_min": 98.22
+    },
+    {
+      "seed": 2026,
+      "val_top_1": 86.5625,
+      "test_top_1": 83.5812,
+      "test_top_5": 96.2088,
+      "test_macro_f1": 83.3519,
+      "test_loss": 1.386,
+      "elapsed_min": 86.52
+    }
+  ]
+}

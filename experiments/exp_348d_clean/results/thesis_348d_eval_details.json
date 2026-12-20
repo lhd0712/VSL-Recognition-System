@@ -1,0 +1,660 @@
+{
+  "feature_dim": 348,
+  "len_buckets_exp22": {
+    "Ngắn (<45 khung)": {
+      "count": 46,
+      "top1": 71.74,
+      "top5": 84.78
+    },
+    "Trung bình (45–75 khung)": {
+      "count": 2918,
+      "top1": 83.28,
+      "top5": 96.2
+    },
+    "Dài (>75 khung)": {
+      "count": 465,
+      "top1": 92.69,
+      "top5": 98.92
+    }
+  },
+  "vocab_spectrum_exp22": {
+    "exact_100": 163,
+    "ge_80": 264,
+    "ge_50": 382,
+    "lt_50": 18,
+    "mean_acc": 84.6
+  },
+  "top10_confusions_exp22": [
+    {
+      "true_id": 310,
+      "true_gloss": "Thơm",
+      "pred_id": 231,
+      "pred_gloss": "Nhạt",
+      "count": 6
+    },
+    {
+      "true_id": 311,
+      "true_gloss": "Thư ký",
+      "pred_id": 206,
+      "pred_gloss": "Mỹ",
+      "count": 5
+    },
+    {
+      "true_id": 309,
+      "true_gloss": "Thú vị",
+      "pred_id": 277,
+      "pred_gloss": "Rửa tay",
+      "count": 5
+    },
+    {
+      "true_id": 300,
+      "true_gloss": "Tháng mười một",
+      "pred_id": 301,
+      "pred_gloss": "Tháng một",
+      "count": 4
+    },
+    {
+      "true_id": 327,
+      "true_gloss": "Tiếp tục",
+      "pred_id": 309,
+      "pred_gloss": "Thú vị",
+      "count": 4
+    },
+    {
+      "true_id": 188,
+      "true_gloss": "Mùa hè",
+      "pred_id": 207,
+      "pred_gloss": "Nghe",
+      "count": 3
+    },
+    {
+      "true_id": 298,
+      "true_gloss": "Tháng mười",
+      "pred_id": 301,
+      "pred_gloss": "Tháng một",
+      "count": 3
+    },
+    {
+      "true_id": 327,
+      "true_gloss": "Tiếp tục",
+      "pred_id": 277,
+      "pred_gloss": "Rửa tay",
+      "count": 3
+    },
+    {
+      "true_id": 100,
+      "true_gloss": "Dơ",
+      "pred_id": 61,
+      "pred_gloss": "Con heo",
+      "count": 3
+    },
+    {
+      "true_id": 92,
+      "true_gloss": "Cứng",
+      "pred_id": 268,
+      "pred_gloss": "Quần thun",
+      "count": 3
+    }
+  ],
+  "hard25_test_comparison": {
+    "summary": {
+      "total_test_samples": 218,
+      "exp21_acc": 54.13,
+      "exp22_acc": 61.93
+    },
+    "rows": [
+      {
+        "class_id": 318,
+        "gloss": "Thứ ba",
+        "val_samples": 9,
+        "val_acc_exp21": 22.22,
+        "test_samples": 8,
+        "exp21_test_acc": 0.0,
+        "exp22_test_acc": 37.5,
+        "delta_pp": 37.5
+      },
+      {
+        "class_id": 120,
+        "gloss": "Giỏi",
+        "val_samples": 8,
+        "val_acc_exp21": 25.0,
+        "test_samples": 8,
+        "exp21_test_acc": 62.5,
+        "exp22_test_acc": 75.0,
+        "delta_pp": 12.5
+      },
+      {
+        "class_id": 323,
+        "gloss": "Thứ tư",
+        "val_samples": 7,
+        "val_acc_exp21": 28.57,
+        "test_samples": 8,
+        "exp21_test_acc": 12.5,
+        "exp22_test_acc": 25.0,
+        "delta_pp": 12.5
+      },
+      {
+        "class_id": 152,
+        "gloss": "Không nên",
+        "val_samples": 10,
+        "val_acc_exp21": 30.0,
+        "test_samples": 10,
+        "exp21_test_acc": 60.0,
+        "exp22_test_acc": 50.0,
+        "delta_pp": -10.0
+      },
+      {
+        "class_id": 175,
+        "gloss": "Màu vàng",
+        "val_samples": 10,
+        "val_acc_exp21": 30.0,
+        "test_samples": 11,
+        "exp21_test_acc": 45.45,
+        "exp22_test_acc": 45.45,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 310,
+        "gloss": "Thơm",
+        "val_samples": 12,
+        "val_acc_exp21": 33.33,
+        "test_samples": 12,
+        "exp21_test_acc": 25.0,
+        "exp22_test_acc": 25.0,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 147,
+        "gloss": "Khóc",
+        "val_samples": 8,
+        "val_acc_exp21": 37.5,
+        "test_samples": 9,
+        "exp21_test_acc": 44.44,
+        "exp22_test_acc": 44.44,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 231,
+        "gloss": "Nhạt",
+        "val_samples": 10,
+        "val_acc_exp21": 40.0,
+        "test_samples": 9,
+        "exp21_test_acc": 11.11,
+        "exp22_test_acc": 44.44,
+        "delta_pp": 33.33
+      },
+      {
+        "class_id": 309,
+        "gloss": "Thú vị",
+        "val_samples": 12,
+        "val_acc_exp21": 41.67,
+        "test_samples": 11,
+        "exp21_test_acc": 54.55,
+        "exp22_test_acc": 45.45,
+        "delta_pp": -9.09
+      },
+      {
+        "class_id": 279,
+        "gloss": "Sinh viên",
+        "val_samples": 7,
+        "val_acc_exp21": 42.86,
+        "test_samples": 8,
+        "exp21_test_acc": 75.0,
+        "exp22_test_acc": 87.5,
+        "delta_pp": 12.5
+      },
+      {
+        "class_id": 358,
+        "gloss": "Xe buýt",
+        "val_samples": 7,
+        "val_acc_exp21": 42.86,
+        "test_samples": 8,
+        "exp21_test_acc": 100.0,
+        "exp22_test_acc": 100.0,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 143,
+        "gloss": "Kem",
+        "val_samples": 9,
+        "val_acc_exp21": 44.44,
+        "test_samples": 8,
+        "exp21_test_acc": 50.0,
+        "exp22_test_acc": 62.5,
+        "delta_pp": 12.5
+      },
+      {
+        "class_id": 271,
+        "gloss": "Rượu",
+        "val_samples": 9,
+        "val_acc_exp21": 44.44,
+        "test_samples": 8,
+        "exp21_test_acc": 75.0,
+        "exp22_test_acc": 75.0,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 13,
+        "gloss": "Bánh chưng",
+        "val_samples": 11,
+        "val_acc_exp21": 45.45,
+        "test_samples": 8,
+        "exp21_test_acc": 87.5,
+        "exp22_test_acc": 75.0,
+        "delta_pp": -12.5
+      },
+      {
+        "class_id": 163,
+        "gloss": "Làm việc",
+        "val_samples": 11,
+        "val_acc_exp21": 45.45,
+        "test_samples": 10,
+        "exp21_test_acc": 50.0,
+        "exp22_test_acc": 100.0,
+        "delta_pp": 50.0
+      },
+      {
+        "class_id": 362,
+        "gloss": "Xem",
+        "val_samples": 11,
+        "val_acc_exp21": 45.45,
+        "test_samples": 8,
+        "exp21_test_acc": 62.5,
+        "exp22_test_acc": 50.0,
+        "delta_pp": -12.5
+      },
+      {
+        "class_id": 365,
+        "gloss": "Xôi",
+        "val_samples": 14,
+        "val_acc_exp21": 50.0,
+        "test_samples": 10,
+        "exp21_test_acc": 70.0,
+        "exp22_test_acc": 70.0,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 179,
+        "gloss": "Màu đỏ",
+        "val_samples": 10,
+        "val_acc_exp21": 50.0,
+        "test_samples": 8,
+        "exp21_test_acc": 50.0,
+        "exp22_test_acc": 62.5,
+        "delta_pp": 12.5
+      },
+      {
+        "class_id": 136,
+        "gloss": "Hôi",
+        "val_samples": 8,
+        "val_acc_exp21": 50.0,
+        "test_samples": 8,
+        "exp21_test_acc": 62.5,
+        "exp22_test_acc": 75.0,
+        "delta_pp": 12.5
+      },
+      {
+        "class_id": 304,
+        "gloss": "Tháng tám",
+        "val_samples": 8,
+        "val_acc_exp21": 50.0,
+        "test_samples": 8,
+        "exp21_test_acc": 50.0,
+        "exp22_test_acc": 50.0,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 348,
+        "gloss": "Uống",
+        "val_samples": 8,
+        "val_acc_exp21": 50.0,
+        "test_samples": 8,
+        "exp21_test_acc": 87.5,
+        "exp22_test_acc": 87.5,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 274,
+        "gloss": "Rộng",
+        "val_samples": 11,
+        "val_acc_exp21": 54.55,
+        "test_samples": 8,
+        "exp21_test_acc": 75.0,
+        "exp22_test_acc": 100.0,
+        "delta_pp": 25.0
+      },
+      {
+        "class_id": 2,
+        "gloss": "Bia",
+        "val_samples": 9,
+        "val_acc_exp21": 55.56,
+        "test_samples": 8,
+        "exp21_test_acc": 87.5,
+        "exp22_test_acc": 87.5,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 111,
+        "gloss": "Giày",
+        "val_samples": 9,
+        "val_acc_exp21": 55.56,
+        "test_samples": 8,
+        "exp21_test_acc": 50.0,
+        "exp22_test_acc": 50.0,
+        "delta_pp": 0.0
+      },
+      {
+        "class_id": 301,
+        "gloss": "Tháng một",
+        "val_samples": 9,
+        "val_acc_exp21": 55.56,
+        "test_samples": 8,
+        "exp21_test_acc": 25.0,
+        "exp22_test_acc": 50.0,
+        "delta_pp": 25.0
+      }
+    ]
+  },
+  "ood_default_test": {
+    "coverage_pct": 82.59,
+    "accepted_count": 2832,
+    "rejected_count": 597,
+    "selective_acc_pct": 91.91,
+    "rejected_acc_pct": 48.74,
+    "base_acc_pct": 84.4
+  },
+  "ood_sweep": [
+    {
+      "thr_conf": 0.15,
+      "coverage_pct": 95.63,
+      "selective_acc_pct": 86.86
+    },
+    {
+      "thr_conf": 0.25,
+      "coverage_pct": 92.83,
+      "selective_acc_pct": 88.38
+    },
+    {
+      "thr_conf": 0.35,
+      "coverage_pct": 89.62,
+      "selective_acc_pct": 89.85
+    },
+    {
+      "thr_conf": 0.45,
+      "coverage_pct": 85.33,
+      "selective_acc_pct": 91.32
+    },
+    {
+      "thr_conf": 0.5,
+      "coverage_pct": 83.09,
+      "selective_acc_pct": 91.96
+    },
+    {
+      "thr_conf": 0.55,
+      "coverage_pct": 80.23,
+      "selective_acc_pct": 92.66
+    },
+    {
+      "thr_conf": 0.65,
+      "coverage_pct": 73.99,
+      "selective_acc_pct": 94.76
+    },
+    {
+      "thr_conf": 0.75,
+      "coverage_pct": 66.84,
+      "selective_acc_pct": 95.99
+    },
+    {
+      "thr_conf": 0.85,
+      "coverage_pct": 56.69,
+      "selective_acc_pct": 97.79
+    },
+    {
+      "thr_conf": 0.9,
+      "coverage_pct": 49.14,
+      "selective_acc_pct": 98.1
+    }
+  ],
+  "tri_1cam_test_eval": {
+    "top1_acc": 82.74,
+    "top5_acc": 95.1
+  },
+  "top15_gains_exp22_to_exp31": [
+    {
+      "class_id": 390,
+      "gloss": "Đẹp (vật)",
+      "n_samples": 8,
+      "single_acc": 62.5,
+      "tri_acc": 100.0,
+      "gain_pp": 37.5
+    },
+    {
+      "class_id": 319,
+      "gloss": "Thứ bảy",
+      "n_samples": 8,
+      "single_acc": 37.5,
+      "tri_acc": 75.0,
+      "gain_pp": 37.5
+    },
+    {
+      "class_id": 364,
+      "gloss": "Xin lỗi",
+      "n_samples": 9,
+      "single_acc": 55.56,
+      "tri_acc": 88.89,
+      "gain_pp": 33.33
+    },
+    {
+      "class_id": 152,
+      "gloss": "Không nên",
+      "n_samples": 10,
+      "single_acc": 50.0,
+      "tri_acc": 80.0,
+      "gain_pp": 30.0
+    },
+    {
+      "class_id": 35,
+      "gloss": "Cao (người)",
+      "n_samples": 7,
+      "single_acc": 71.43,
+      "tri_acc": 100.0,
+      "gain_pp": 28.57
+    },
+    {
+      "class_id": 31,
+      "gloss": "Bắt chước",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    },
+    {
+      "class_id": 105,
+      "gloss": "Dừng lại",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    },
+    {
+      "class_id": 141,
+      "gloss": "Học sinh",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    },
+    {
+      "class_id": 213,
+      "gloss": "Ngu ngốc",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    },
+    {
+      "class_id": 244,
+      "gloss": "Nướng",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    },
+    {
+      "class_id": 267,
+      "gloss": "Quả địa cầu",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    },
+    {
+      "class_id": 292,
+      "gloss": "Thái Lan",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    },
+    {
+      "class_id": 326,
+      "gloss": "Tivi",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    },
+    {
+      "class_id": 342,
+      "gloss": "Tắm rửa",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    },
+    {
+      "class_id": 386,
+      "gloss": "Đậm",
+      "n_samples": 8,
+      "single_acc": 75.0,
+      "tri_acc": 100.0,
+      "gain_pp": 25.0
+    }
+  ],
+  "gamma_stats_seed2026": {
+    "front_mean_pct": 73.2,
+    "left_mean_pct": 10.67,
+    "right_mean_pct": 16.14,
+    "front_std_pct": 23.03,
+    "left_std_pct": 15.21,
+    "right_std_pct": 19.33,
+    "side_prioritized_count": 455,
+    "side_prioritized_pct": 13.27
+  },
+  "cpu_latency": {
+    "preprocess_348d": {
+      "mean_ms": 6.18,
+      "median_ms": 5.99,
+      "p95_ms": 7.3,
+      "fps": 161.9
+    },
+    "exp2_2_single": {
+      "mean_ms": 7.25,
+      "median_ms": 7.07,
+      "p95_ms": 8.96,
+      "fps": 138.0
+    },
+    "exp3_1_tristream": {
+      "mean_ms": 15.83,
+      "median_ms": 15.31,
+      "p95_ms": 19.16,
+      "fps": 63.2
+    }
+  },
+  "training_epochs": {
+    "exp1_1_baseline": {
+      "epochs_ran": 100,
+      "best_epoch": 99,
+      "best_val_top1": 84.18,
+      "best_train_top1": 92.23,
+      "best_val_loss": 1.4565
+    },
+    "exp1_2_inception": {
+      "epochs_ran": 100,
+      "best_epoch": 93,
+      "best_val_top1": 85.62,
+      "best_train_top1": 98.03,
+      "best_val_loss": 1.3851
+    },
+    "exp1_3_bilstm": {
+      "epochs_ran": 100,
+      "best_epoch": 97,
+      "best_val_top1": 85.71,
+      "best_train_top1": 97.53,
+      "best_val_loss": 1.3707
+    },
+    "exp2_1_attention": {
+      "epochs_ran": 77,
+      "best_epoch": 67,
+      "best_val_top1": 86.22,
+      "best_train_top1": 97.65,
+      "best_val_loss": 1.3794
+    },
+    "exp2_2_cosine_swa_seed123": {
+      "epochs_ran": 100,
+      "best_epoch": 97,
+      "best_val_top1": 86.62,
+      "best_train_top1": 98.89,
+      "best_val_loss": 1.3567
+    },
+    "exp2_2_cosine_swa_seed2026": {
+      "epochs_ran": 100,
+      "best_epoch": 83,
+      "best_val_top1": 86.56,
+      "best_train_top1": 98.97,
+      "best_val_loss": 1.3579
+    },
+    "exp2_2_cosine_swa_seed42": {
+      "epochs_ran": 100,
+      "best_epoch": 95,
+      "best_val_top1": 86.7,
+      "best_train_top1": 98.93,
+      "best_val_loss": 1.3483
+    },
+    "exp3_0_simple_concat": {
+      "epochs_ran": 16,
+      "best_epoch": 16,
+      "best_val_top1": 89.57,
+      "best_train_top1": 99.7,
+      "best_val_loss": 1.2366
+    },
+    "exp3_1_gated_fusion_seed123": {
+      "epochs_ran": 20,
+      "best_epoch": 15,
+      "best_val_top1": 89.46,
+      "best_train_top1": 99.37,
+      "best_val_loss": 1.2499
+    },
+    "exp3_1_gated_fusion_seed2026": {
+      "epochs_ran": 21,
+      "best_epoch": 16,
+      "best_val_top1": 89.57,
+      "best_train_top1": 99.63,
+      "best_val_loss": 1.244
+    },
+    "exp3_1_gated_fusion_seed42": {
+      "epochs_ran": 21,
+      "best_epoch": 16,
+      "best_val_top1": 89.43,
+      "best_train_top1": 99.54,
+      "best_val_loss": 1.2481
+    },
+    "exp3_2_cross_attention": {
+      "epochs_ran": 22,
+      "best_epoch": 21,
+      "best_val_top1": 89.09,
+      "best_train_top1": 99.42,
+      "best_val_loss": 1.4267
+    }
+  }
+}
